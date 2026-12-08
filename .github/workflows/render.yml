@@ -1,0 +1,53 @@
+name: Render videos
+
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        description: "Story file to render (e.g. channels/glitch_scenes/stories/001_save_file.json) or 'all'"
+        required: true
+        default: "all"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"   # piper-tts 1.2.0 needs Python 3.11 or older
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          pip install -r requirements.txt
+
+      - name: Download voice
+        run: |
+          mkdir -p voices
+          BASE=$(python -c "import json;print(json.load(open('config.json'))['voice_download_base'])")
+          curl -L --fail -o voices/en_GB-alan-medium.onnx "$BASE.onnx"
+          curl -L --fail -o voices/en_GB-alan-medium.onnx.json "$BASE.onnx.json"
+
+      - name: Render
+        env:
+          STORY: ${{ github.event.inputs.story }}
+        run: python render/render.py "$STORY"
+
+      - name: Build tracker
+        run: python render/build_tracker.py
+
+      - name: Collect results
+        run: |
+          mkdir -p results
+          cp output/*.mp4 results/ || true
+          cp tracker.html results/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: videos-and-tracker
+          path: results/
+          retention-days: 30

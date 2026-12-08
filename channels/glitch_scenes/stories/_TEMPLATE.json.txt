@@ -1,0 +1,19 @@
+Copy this into a new file named like 002_your_title.json (inside the stories folder).
+The "status" colours: pink = needs you, glowing = Claude is editing, green = done/posted.
+Keep every story ORIGINAL and keep each Short around 10-12 lines (about 40-55 seconds).
+
+{
+  "id": "gs002_short_name",
+  "file_code": "GS-002 // CORRUPTED",
+  "status": "glowing",
+  "note": "what is happening with this one",
+  "seed": 21,
+  "title": "Title With A Hook #shorts",
+  "description": "One line hook. #horror #creepy #glitch #shorts",
+  "tags": ["horror shorts", "glitch horror"],
+  "lines": [
+    {"text": "Hook line: the first 2 seconds decide if people stay.", "pause": 0.8},
+    {"text": "Build the situation.", "pause": 0.7},
+    {"text": "Twist or cliffhanger last.", "pause": 1.5}
+  ]
+}

@@ -1,0 +1,7 @@
+PASTE THIS INTO A NEW CHAT WITH CLAUDE (then attach video-studio.zip, or STATE.md plus any story files you want changed):
+
+---
+I'm continuing my video studio project. I run two YouTube channels: Glitch_Scenes (original glitch-horror stories, YouTube Shorts, 4 a week, male calm British voice, goal: monetization) and a kids' animated stories channel (not started yet). Everything is built as files that GitHub renders into videos for free (Python + Pillow + ffmpeg + Piper voice, GitHub Actions workflow). I have attached the project. Please read STATE.md first, then continue from "NEXT STEPS". Colour system: pink = needs me, glowing = you are editing, green = done. Remember: I post the videos myself, you cannot log into my accounts, all stories must be original, and keep content YouTube-friendly (no gore).
+---
+
+If you only have the files and no zip, upload STATE.md and the story .json files, and say which step you are on.
