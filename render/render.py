@@ -302,7 +302,7 @@ def build_audio(story_id, wavs, segs, total, silent, seed):
     if voice_label:
         mix_in.insert(0, voice_label)
     filters.append("".join(mix_in) + f"amix=inputs={len(mix_in)}:normalize=0:duration=longest,"
-                   f"apad=whole_dur={total},atrim=0:{total},alimiter=limit=0.95[a]")
+                   f"apad=whole_dur={total},atrim=0:{total},alimiter=limit=0.89[a]")
     cmd = ["ffmpeg", "-y", "-loglevel", "error"] + inputs + [
         "-filter_complex", ";".join(filters), "-map", "[a]", "-c:a", "pcm_s16le", out]
     subprocess.run(cmd, check=True)

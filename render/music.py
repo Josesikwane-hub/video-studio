@@ -105,7 +105,7 @@ def synth_music(total, segs, seed, out_path, level=0.55):
             boom = np.sin(2 * np.pi * (70 - 38 * np.minimum(tt, 1.0)) * tt) * np.exp(-tt / 0.5)
             screech = np.sin(2 * np.pi * (1500 - 1100 * np.minimum(tt / 0.5, 1)) * tt) * np.exp(-tt / 0.18) * 0.35
             crash = rng.uniform(-1, 1, m) * np.exp(-tt / 0.07) * 0.5
-            sting = (boom * 0.9 + screech + crash) * 0.55
+            sting = (boom * 0.9 + screech + crash) * 0.38
             e0 = min(len(music), s0 + m)
             if s0 < len(music):
                 music[s0:e0] += sting[: e0 - s0]
