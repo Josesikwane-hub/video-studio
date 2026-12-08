@@ -1,0 +1,42 @@
+{
+  "rules": [
+    "Each monster appears in 1-2 lines of a story, usually the last lines (the payoff).",
+    "Rotate them across the week; never the same monster in two videos in a row.",
+    "Never explain what a monster is. Hints only.",
+    "Every monster has an ENTITY file code, shown in the story's HUD."
+  ],
+  "monsters": [
+    {
+      "id": "tide",
+      "name": "The Tide",
+      "entity": "ENTITY-01",
+      "scene": "tide",
+      "look": "A grey, bloated creature with glowing red eyes, rising out of a stormy sea. Based on the owner's creature from 'Don't open your eyes in the water'.",
+      "behaviour": "Only appears when someone opens their eyes underwater, or looks at water at night."
+    },
+    {
+      "id": "longman",
+      "name": "The Long Man",
+      "entity": "ENTITY-02",
+      "scene": "longman",
+      "look": "Tall, thin, black suit, arms to his knees, blank pale face.",
+      "behaviour": "Moves closer in jumps each time the screen glitches. Never seen walking."
+    },
+    {
+      "id": "static",
+      "name": "Static",
+      "entity": "ENTITY-03",
+      "scene": "static_tv",
+      "look": "A screen of static that slowly fills with open eyes.",
+      "behaviour": "Lives inside TVs, monitors and phones when they are left on at night."
+    },
+    {
+      "id": "crawler",
+      "name": "The Crawler",
+      "entity": "ENTITY-04",
+      "scene": "crawler",
+      "look": "A pale, many-limbed thing that clings to the ceiling with its head hanging down.",
+      "behaviour": "Seen from the corner of the room, only when you look up."
+    }
+  ]
+}

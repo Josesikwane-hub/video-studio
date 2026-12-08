@@ -26,6 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import music  # noqa: E402
 import scenes  # noqa: E402
+import monsters  # noqa: E402,F401  (registers the monster scenes)
 
 W, H, FPS = 1080, 1920, 24
 ROOT = os.path.dirname(HERE)

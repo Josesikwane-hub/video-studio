@@ -27,10 +27,16 @@ Last updated: 2026-12-08 (evening)
 - Project pushed to GitHub (Josesikwane-hub/video-studio, main). First workflow run passed all steps (voice download + render). Claude could not download the MP4, so voice quality is NOT yet judged by anyone - owner must listen.
 - GitHub Actions workflow (manual "Run workflow" button) -> downloadable videos + tracker.html.
 
+## Monster cast (drawn in render/monsters.py, details in channels/glitch_scenes/monsters.json)
+- ENTITY-01 The Tide (scene "tide", based on owner's top video creature), ENTITY-02 The Long Man ("longman"), ENTITY-03 Static ("static_tv"), ENTITY-04 The Crawler ("crawler").
+- Plan: each of the 4 videos a week features one monster in 1-2 lines near the end; rotate so none repeats back to back.
+- Owner approved the concept; preview of the drawings sent for review. Owner may later add their own photoreal creature images via a planned "image" option.
+
 ## NEXT STEPS
 1. Owner downloads artifact 'videos-and-tracker' from the latest run in the Actions tab and watches gs001.
 2. Owner reports back: how did the voice sound (too slow/fast, too deep, echo too much)? how does the look feel?
-3. Tune look/voice from feedback.
-4. Write stories 002-004 (week one), each with a different plot, title, description, tags.
+3. Tune look/voice from feedback (owner said v2 theme/voice/music is 'perfect').
+3b. Owner reviews monster drawings; tweak any they dislike.
+4. Write stories 002-004 (week one) using the monster rotation; each with a different plot, title, description, tags. Story 001 has no monster yet (could add one).
 5. Gather details for the kids' channel and build its template.
 6. Keep uploads consistent (4/week). YPP targets: see README "Monetization notes".
