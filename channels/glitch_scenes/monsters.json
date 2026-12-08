@@ -11,7 +11,7 @@
       "name": "The Tide",
       "entity": "ENTITY-01",
       "scene": "tide",
-      "look": "A grey, bloated creature with glowing red eyes, rising out of a stormy sea. Based on the owner's creature from 'Don't open your eyes in the water'.",
+      "look": "A hulking grey creature rising from a stormy sea: five mismatched glowing red eyes, a round mouth of ringed teeth, long arms reaching out of the water. In the dark you only see eyes and teeth; lightning flashes reveal the rest. Redesigned scarier (v3) after owner feedback; originally based on the owner's creature from 'Don't open your eyes in the water'.",
       "behaviour": "Only appears when someone opens their eyes underwater, or looks at water at night."
     },
     {

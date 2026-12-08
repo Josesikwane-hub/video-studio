@@ -15,61 +15,85 @@ from scenes import CH, CW, dust, font, new
 
 # ------------------------------------------------------------------ 1. THE TIDE
 def monster_tide(t, prog, danger, rng, text):
-    flash = (int(t * 1.7) % 4 == 0) and ((t * 1.7) % 1 < 0.18)
-    im, d = new((5, 10, 13))
-    lift = 45 if flash else 0
-    for y in range(0, 300, 6):
-        d.rectangle((0, y, CW, y + 6), fill=(12 + lift // 2, 18 + y // 14 + lift, 22 + y // 12 + lift))
+    """In the dark you only see glowing eyes and teeth. Each lightning flash shows more of it."""
+    ph = (t * 1.1) % 2.6
+    flash = ph < 0.2 or 0.3 < ph < 0.4                      # double-flicker lightning
+    im, d = new((4, 9, 12))
+    lift = 55 if flash else 0
+    for y in range(0, 345, 6):
+        d.rectangle((0, y, CW, y + 6), fill=(10 + lift // 2, 16 + y // 16 + lift, 20 + y // 14 + lift))
     if flash:
-        d.polygon([(190, 0), (168, 92), (190, 92), (148, 205), (202, 104), (178, 104), (208, 0)], fill=(225, 248, 252))
-    horizon = 300
-    d.rectangle((0, horizon, CW, CH), fill=(6, 16, 21))
+        d.polygon([(200, 0), (176, 96), (198, 96), (156, 210), (210, 108), (184, 108), (214, 0)], fill=(228, 248, 252))
+    horizon = 345
+    d.rectangle((0, horizon, CW, CH), fill=(5, 14, 19))
 
-    rise = 1 - 0.55 * min(1.0, prog * 1.6)                 # it rises out of the water
-    cx = 135 + int(math.sin(t * 0.8) * 4)
-    cy = horizon - 36 + int(54 * rise) - int(4 * math.sin(t * 1.5))
-    body, dark = (48, 58, 64), (18, 25, 30)
-    d.ellipse((cx - 104, cy - 72, cx + 108, cy + 100), fill=body, outline=dark, width=2)       # wide, heavy body
-    for k in range(5):                                                                          # skin ridges
-        d.arc((cx - 88 + k * 9, cy - 62 + k * 10, cx + 80 - k * 6, cy + 10 + k * 15), 200, 340, fill=dark, width=2)
-    for (x1, y1, x2, y2) in ((-60, -40, -20, 20), (-30, -52, 10, 10), (20, -50, 50, -4)):       # old scars
-        d.line((cx + x1, cy + y1, cx + x2, cy + y2), fill=(88, 96, 92), width=1)
-    for i in range(9):                                                                          # spines along the back
-        x = cx - 72 + i * 18
-        top = cy - 68 + abs(i - 4) * 7
-        d.polygon([(x, top + 10), (x + 6, top - 14 - (i % 3) * 5), (x + 12, top + 10)], fill=dark)
-    jaw = 8 + int(18 * min(1.0, prog * 1.4))                                                    # mouth opens as it rises
-    d.polygon([(cx - 28, cy + 4), (cx + 104, cy - 4), (cx + 100, cy + 38 + jaw), (cx - 6, cy + 32 + jaw)], fill=(24, 4, 4))
-    for i in range(11):                                                                         # two rows of uneven teeth
-        x = cx - 20 + i * 11
-        d.polygon([(x, cy + 3 - i // 5), (x + 4, cy + 20 + (i * 5) % 11), (x + 9, cy + 3 - i // 5)], fill=(205, 208, 196))
-        d.polygon([(x + 2, cy + 35 + jaw - i // 4), (x + 6, cy + 21 + jaw - (i * 7) % 10), (x + 11, cy + 35 + jaw - i // 4)], fill=(190, 194, 182))
-        d.line((x + 4, cy + 20 + (i * 5) % 11, x + 4, cy + 28 + (i * 5) % 11 + int(4 * math.sin(t * 2 + i))), fill=(120, 140, 130))  # drool
-    d.line((cx - 44, cy - 36, cx + 50, cy - 44), fill=dark, width=6)                            # heavy brow
+    k = 1.0 if flash else 0.30                               # the body is only really visible in lightning
+
+    def col(c, kk=None):
+        kk = k if kk is None else kk
+        return tuple(int(v * kk) for v in c)
+
+    ease = min(1.0, prog * 1.5)
+    rise = ease * ease * (3 - 2 * ease)
+    cx = 135 + int(math.sin(t * 0.8) * 3)
+    cy = 410 - int(188 * rise) - int(3 * math.sin(t * 1.5))
+    skin = (62, 76, 84)
+
+    if prog > 0.45:                                          # long arms reach up out of the water
+        reach = min(1.0, (prog - 0.45) / 0.35)
+        for side in (-1, 1):
+            base = (cx + side * 126, horizon + 12)
+            elbow = (cx + side * (150 + 6 * math.sin(t * 1.2)), horizon - 55 * reach)
+            hand = (cx + side * (118 + 8 * math.sin(t * 1.5 + side)), horizon - 130 * reach - 20)
+            d.line([base, elbow, hand], fill=col(skin), width=10)
+            for f in range(3):
+                d.line([hand, (hand[0] + side * (-16 + f * 14), hand[1] - 28 - f * 3)], fill=col(skin), width=3)
+
+    body, dark = col(skin), col((20, 27, 32))
+    d.ellipse((cx - 98, cy + 30, cx + 98, cy + 240), fill=body)                                 # hulking mass below the head
+    d.ellipse((cx - 106, cy - 88, cx + 106, cy + 84), fill=body, outline=dark, width=2)         # bulbous head
+    for j in range(5):                                                                          # wrinkles
+        d.arc((cx - 90 + j * 9, cy - 76 + j * 9, cx + 82 - j * 6, cy + 4 + j * 12), 200, 340, fill=dark, width=2)
+    d.line((cx - 98, cy - 50, cx - 10, cy - 30), fill=dark, width=7)                            # angry brow
+    d.line((cx + 98, cy - 52, cx + 10, cy - 32), fill=dark, width=7)
+
+    jaw = int(22 * min(1.0, max(0.0, (prog - 0.4) / 0.5)))                                      # the mouth opens as it rises
+    mx, my, rx, ry = cx, cy + 42, 60, 30 + jaw
+    d.ellipse((mx - rx - 4, my - ry - 4, mx + rx + 4, my + ry + 4), fill=col((14, 18, 22)))
+    d.ellipse((mx - rx, my - ry, mx + rx, my + ry), fill=(26, 3, 3))
+    for ring, (sc, cl) in enumerate(((1.0, (208, 210, 198)), (0.70, (182, 184, 172)), (0.42, (144, 146, 134)))):
+        n = 18 - ring * 4                                                                       # rings of teeth, pointing inward
+        for i in range(n):
+            a = 2 * math.pi * i / n + ring * 0.2
+            p1 = (mx + math.cos(a - 0.11) * rx * sc, my + math.sin(a - 0.11) * ry * sc)
+            p2 = (mx + math.cos(a + 0.11) * rx * sc, my + math.sin(a + 0.11) * ry * sc)
+            tip = (mx + math.cos(a) * rx * (sc - 0.20), my + math.sin(a) * ry * (sc - 0.20))
+            d.polygon([p1, p2, tip], fill=cl if flash else col(cl, 0.7))
+    d.ellipse((mx - 9, my - 6, mx + 9, my + 6), fill=(0, 0, 0))                                 # throat
+
     pulse = 0.65 + 0.35 * math.sin(t * 6)
-    for ex, ey in ((cx + 46, cy - 20), (cx + 86, cy - 14)):                                     # big red eyes with halos
-        for r, col in ((28, (30, 0, 0)), (21, (70, 0, 0)), (14, (150, 8, 8)), (9, (int(255 * pulse), 30, 24))):
-            d.ellipse((ex - r, ey - r, ex + r, ey + r), fill=col)
-        d.ellipse((ex - 2, ey - 10, ex + 2, ey + 10), fill=(8, 0, 0))
+    for ex, ey, r in ((cx - 46, cy - 14, 19), (cx + 42, cy - 20, 16), (cx - 2, cy - 52, 7),     # five red eyes, never matching
+                      (cx + 80, cy - 2, 8), (cx - 84, cy - 30, 6)):
+        for rr, c in ((r + 10, (30, 0, 0)), (r + 5, (80, 0, 0)), (r, (150, 8, 8)), (int(r * 0.6), (int(255 * pulse), 30, 24))):
+            d.ellipse((ex - rr, ey - rr, ex + rr, ey + rr), fill=c)
+        d.ellipse((ex - max(1, r // 8), ey - r, ex + max(1, r // 8), ey + r), fill=(6, 0, 0))
 
-    pts = [(x, horizon + 14 + int(math.sin(x * 0.06 + t * 2.2) * 4)) for x in range(0, CW + 10, 10)]
-    d.polygon(pts + [(CW, CH), (0, CH)], fill=(6, 16, 21))                                      # water hides its lower half
-    for j in range(7):
-        y = horizon + 30 + j * 24
+    pts = [(x, horizon + 12 + int(math.sin(x * 0.06 + t * 2.2) * 4)) for x in range(0, CW + 10, 10)]
+    d.polygon(pts + [(CW, CH), (0, CH)], fill=(5, 14, 19))                                      # water hides what is below
+    for j in range(6):
+        y = horizon + 28 + j * 24
         for x in range(-20 + (j * 37) % 60, CW, 60):
             xx = x + int(math.sin(t * 1.3 + j) * 8)
-            d.line((xx, y, xx + 26, y), fill=(18, 44, 52), width=1)
-    for i in range(5):                                                                          # more eyes glowing under the water
-        if prog > 0.15 + i * 0.12:
-            ex = 25 + (i * 61) % 220
-            ey = horizon + 60 + (i * 37) % 90
-            dim = 110 + int(60 * math.sin(t * 3 + i))
-            d.ellipse((ex - 5, ey - 2, ex + 1, ey + 2), fill=(dim, 6, 6))
-            d.ellipse((ex + 8, ey - 2, ex + 14, ey + 2), fill=(dim, 6, 6))
+            d.line((xx, y, xx + 26, y), fill=(16, 40, 48), width=1)
+    for i in range(6):                                                                          # more eyes glowing under the water
+        if prog > 0.1 + i * 0.1:
+            ex, ey = 20 + (i * 61) % 230, horizon + 50 + (i * 37) % 90
+            dim = 110 + int(70 * math.sin(t * 3 + i))
+            d.ellipse((ex - 6, ey - 2, ex, ey + 2), fill=(dim, 6, 6))
+            d.ellipse((ex + 9, ey - 2, ex + 15, ey + 2), fill=(dim, 6, 6))
     for r in (1, 2, 3):                                                                         # ripples
-        k = (t * 0.6 + r / 3) % 1
-        d.ellipse((cx - 70 - 90 * k, horizon + 18 - 6 * k, cx + 70 + 90 * k, horizon + 28 + 6 * k),
-                  outline=(24, 60, 70))
+        kk = (t * 0.6 + r / 3) % 1
+        d.ellipse((cx - 70 - 90 * kk, horizon + 16 - 6 * kk, cx + 70 + 90 * kk, horizon + 26 + 6 * kk), outline=(22, 56, 66))
     return im
 
 
