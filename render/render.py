@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Glitch_Scenes renderer: story JSON -> vertical 1080x1920 MP4 (frames + voice + glitch audio).
+"""Glitch_Scenes renderer: story JSON -> vertical 1080x1920 MP4
+(animated pixel-art scenes + typewriter text + glitch effects + voice + procedural music).
 
 Usage:
     python render/render.py channels/glitch_scenes/stories/001_save_file.json
     python render/render.py all
-    python render/render.py <story.json> --silent    # no voice, quick look-test
+    python render/render.py <story.json> --silent       # no voice (quick look-test)
+    python render/render.py <story.json> --fake-voice   # beeps instead of voice (tests the audio mix)
 
 Needs: ffmpeg, Pillow, numpy. Voice needs piper-tts + a downloaded voice (see workflow).
 """
@@ -13,7 +15,6 @@ import glob
 import json
 import math
 import os
-import random
 import subprocess
 import sys
 import wave
@@ -21,10 +22,16 @@ import wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import music  # noqa: E402
+import scenes  # noqa: E402
+
 W, H, FPS = 1080, 1920, 24
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(HERE)
 CONFIG = json.load(open(os.path.join(ROOT, "config.json")))
 OUT_DIR = os.path.join(ROOT, "output")
+TEXT_CY = int(H * 0.76)   # text sits in the lower part, artwork above it
 
 FONT_PATHS = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
@@ -55,6 +62,20 @@ def voice_for_line(text, wav_path):
     return wav_duration(wav_path)
 
 
+def fake_voice_for_line(text, wav_path):
+    """Test-only: a gated tone, same length a real voice would roughly have."""
+    dur = estimate_duration(text)
+    sr = 22050
+    t = np.arange(int(dur * sr)) / sr
+    sig = 0.3 * np.sin(2 * np.pi * 180 * t) * (0.5 + 0.5 * np.sin(2 * np.pi * 4 * t))
+    with wave.open(wav_path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes((sig * 32767).astype(np.int16).tobytes())
+    return dur
+
+
 def wav_duration(path):
     with wave.open(path) as w:
         return w.getnframes() / float(w.getframerate())
@@ -80,14 +101,13 @@ def wrap(text, font, max_w, draw):
 
 
 def make_text_layer(text, shown_chars, danger):
-    """RGBA layer with the typewriter text, centred. Returns numpy array."""
+    """RGBA layer with the typewriter text, centred in the lower part of the screen."""
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     full_lines = wrap(text, FONT_BIG, W - 140, d)
-    # reveal progressively but keep the layout of the full line (no jumping)
     remaining = shown_chars
     line_h = 112
-    y = H // 2 - (len(full_lines) * line_h) // 2
+    y = TEXT_CY - (len(full_lines) * line_h) // 2
     colour = (235, 235, 235, 255)
     if danger > 0.6:
         colour = (255, 70, 70, 255)
@@ -105,8 +125,7 @@ def make_hud(title_code, t, total):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     d.text((60, 70), "FILE: " + title_code, font=FONT_SMALL, fill=(255, 60, 60, 230))
-    blink = int(t * 2) % 2 == 0
-    if blink:
+    if int(t * 2) % 2 == 0:
         d.ellipse((W - 330, 78, W - 306, 102), fill=(255, 30, 30, 255))
     m, s = divmod(int(t), 60)
     d.text((W - 290, 70), "REC %02d:%02d" % (m, s), font=FONT_SMALL, fill=(230, 230, 230, 230))
@@ -155,50 +174,73 @@ def vignette_mask():
     return np.clip(1.15 - d * 0.55, 0.25, 1.0)[..., None].astype(np.float32)
 
 
+def text_band_mask():
+    """Darkens the lower area so the text is always readable over the artwork."""
+    m = np.ones((H, 1, 1), dtype=np.float32)
+    a, b, ramp = TEXT_CY - 330, TEXT_CY + 300, 90
+    for y in range(max(0, a - ramp), min(H, b + ramp)):
+        if y < a:
+            k = (y - (a - ramp)) / ramp
+        elif y > b:
+            k = 1 - (y - b) / ramp
+        else:
+            k = 1.0
+        m[y] = 1 - 0.62 * k
+    return np.broadcast_to(m, (H, W, 1))
+
+
 VIG = vignette_mask()
+BAND = text_band_mask()
 
 
 # ---------------------------------------------------------------- timeline
 def build_timeline(lines, durations):
-    """List of segments: dict(start, end, text, danger)."""
-    segs, t = [], 0.8  # short silent intro
+    segs, t = [], 0.8  # short intro before the first line
     for i, (ln, dur) in enumerate(zip(lines, durations)):
         pause = ln.get("pause", 0.7)
         segs.append(dict(start=t, speak_end=t + dur, end=t + dur + pause,
-                         text=ln["text"], danger=ln.get("danger", i / max(1, len(lines) - 1))))
+                         text=ln["text"],
+                         danger=ln.get("danger", i / max(1, len(lines) - 1)),
+                         scene=ln.get("scene", "static"),
+                         scene_text=ln.get("scene_text", "")))
         t += dur + pause
     return segs, t
 
 
+def draw_scene(seg, t, rng, danger):
+    prog = min(1.0, max(0.0, (t - seg["start"]) / max(0.1, seg["end"] - seg["start"])))
+    arr = scenes.render_scene(seg["scene"], t, prog, danger, rng, seg["scene_text"])
+    z = 1.0 + 0.10 * prog                       # slow push-in on every scene
+    cw, ch = int(scenes.CW / z), int(scenes.CH / z)
+    x0, y0 = (scenes.CW - cw) // 2, (scenes.CH - ch) // 2
+    img = Image.fromarray(arr[y0:y0 + ch, x0:x0 + cw].astype(np.uint8)).resize((W, H), Image.NEAREST)
+    return np.asarray(img, dtype=np.float32)
+
+
 def frame_at(t, segs, total, code, rng):
     seg = next((s for s in segs if s["start"] <= t < s["end"]), None)
+    scene_seg = seg or (segs[0] if t < segs[0]["start"] else segs[-1])
     danger = seg["danger"] if seg else (segs[-1]["danger"] if t >= total else 0.0)
 
-    # background: dark with slow pulse that gets redder as danger rises
-    pulse = 0.5 + 0.5 * math.sin(t * 1.3)
-    base = np.zeros((H, W, 3), dtype=np.float32)
-    base[..., 0] = 10 + 22 * danger * pulse
-    base[..., 1] = 10 + 6 * (1 - danger)
-    base[..., 2] = 14
-    frame = (base * VIG).astype(np.uint8)
+    base = draw_scene(scene_seg, t, rng, danger)
+    frame = np.clip(base * 1.3 * VIG * BAND, 0, 255).astype(np.uint8)
 
     if seg:
-        speaking = seg["end"] - seg["start"]
         dur = max(0.1, seg["speak_end"] - seg["start"])
         prog = min(1.0, (t - seg["start"]) / (dur * 0.9))
         shown = int(len(seg["text"]) * prog)
-        layer = make_text_layer(seg["text"], shown, danger)
-        frame = blend(frame, layer)
+        frame = blend(frame, make_text_layer(seg["text"], shown, danger))
 
-    # glitch intensity: baseline from danger, plus random bursts
-    burst = rng.random() < (0.04 + 0.22 * danger)
+    fresh = bool(seg) and (t - seg["start"]) < 0.14       # glitch jolt when the scene changes
+    burst = fresh or rng.random() < (0.04 + 0.22 * danger)
     shift = int(4 + 26 * danger) if burst else int(2 + 6 * danger)
     frame = rgb_split(frame, shift)
     if burst:
-        frame = tear(frame, rng, bands=int(2 + 8 * danger), max_shift=int(30 + 120 * danger))
+        frame = tear(frame, rng, bands=int(2 + 8 * danger) + (4 if fresh else 0),
+                     max_shift=int(30 + 120 * danger))
     if rng.random() < 0.02 + 0.05 * danger:  # flicker
         frame = (frame.astype(np.float32) * rng.uniform(0.3, 0.7)).astype(np.uint8)
-    frame = noise(frame, 0.10 + 0.20 * danger + (0.25 if burst else 0), rng)
+    frame = noise(frame, 0.08 + 0.18 * danger + (0.25 if burst else 0), rng)
     frame = scanlines(frame)
     frame = blend(frame, make_hud(code, t, total))
     return frame
@@ -216,49 +258,53 @@ def end_card(frame_idx, total_frames):
 
 
 # ---------------------------------------------------------------- audio
-def build_audio(story_id, lines, wavs, segs, total, silent):
-    """Return path to a finished audio file (voice + hum + static)."""
-    out = os.path.join(OUT_DIR, story_id + ".m4a")
+def build_audio(story_id, wavs, segs, total, silent, seed):
+    """Finished audio: voice (pitch-dropped) + procedural music + faint static."""
     os.makedirs(OUT_DIR, exist_ok=True)
-    bed = ("anoisesrc=color=brown:amplitude=0.05:sample_rate=44100,volume=0.8[n];"
-           "sine=frequency=48:sample_rate=44100,volume=0.10[h]")
-    if silent:
-        cmd = ["ffmpeg", "-y", "-loglevel", "error",
-               "-f", "lavfi", "-t", str(total), "-i", "anoisesrc=color=brown:amplitude=0.05:sample_rate=44100",
-               "-f", "lavfi", "-t", str(total), "-i", "sine=frequency=48:sample_rate=44100",
-               "-filter_complex", "[0][1]amix=inputs=2:duration=first[a]", "-map", "[a]",
-               "-c:a", "aac", "-b:a", "160k", out]
-        subprocess.run(cmd, check=True)
-        return out
+    out = os.path.join(OUT_DIR, story_id + ".wav")
+    inputs, filters = [], []
+    k = 0
+    voice_label = None
+    if not silent:
+        labels = []
+        for i, (seg, wav) in enumerate(zip(segs, wavs)):
+            inputs += ["-i", wav]
+            delay = int(seg["start"] * 1000)
+            pitch = CONFIG.get("pitch", 0.93)
+            f = (f"[{k}:a]asetrate=22050*{pitch},aresample=44100,atempo={1/pitch:.4f},"
+                 f"adelay={delay}|{delay}")
+            if seg["danger"] > 0.55:
+                f += ",aecho=0.8:0.6:40|90:0.35|0.25"
+            f += f"[v{i}]"
+            filters.append(f)
+            labels.append(f"[v{i}]")
+            k += 1
+        filters.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0:dropout_transition=0,"
+                       "aformat=sample_rates=44100:channel_layouts=stereo,asetpts=N/SR/TB[voice]")
+        voice_label = "[voice]"
 
-    inputs, filters, labels = [], [], []
-    for i, (seg, wav) in enumerate(zip(segs, wavs)):
-        inputs += ["-i", wav]
-        delay = int(seg["start"] * 1000)
-        pitch = CONFIG.get("pitch", 0.93)
-        # lower pitch, keep tempo, add a stutter/echo on high-danger lines
-        f = (f"[{i}:a]asetrate=22050*{pitch},aresample=44100,atempo={1/pitch:.4f},"
-             f"adelay={delay}|{delay}")
-        if seg["danger"] > 0.55:
-            f += ",aecho=0.8:0.6:40|90:0.35|0.25"
-        f += f"[v{i}]"
-        filters.append(f)
-        labels.append(f"[v{i}]")
-    n = len(wavs)
-    filters.append("".join(labels) + f"amix=inputs={n}:normalize=0:dropout_transition=0[voice]")
-    inputs += ["-f", "lavfi", "-t", str(total), "-i", "anoisesrc=color=brown:amplitude=0.05:sample_rate=44100",
-               "-f", "lavfi", "-t", str(total), "-i", "sine=frequency=48:sample_rate=44100"]
-    filters.append(f"[{n}:a]volume=0.8[n];[{n+1}:a]volume=0.10[h]")
-    filters.append("[voice][n][h]amix=inputs=3:normalize=0:duration=longest,"
-                   f"atrim=0:{total},alimiter=limit=0.95[a]")
+    mix_in = []
+    if CONFIG.get("music", True):
+        mp = os.path.join(OUT_DIR, "_music_" + story_id + ".wav")
+        music.synth_music(total, segs, seed, mp, level=CONFIG.get("music_level", 0.55))
+        inputs += ["-i", mp]
+        mix_in.append(f"[{k}:a]")
+        k += 1
+    inputs += ["-f", "lavfi", "-t", str(total), "-i", "anoisesrc=color=brown:amplitude=0.05:sample_rate=44100"]
+    filters.append(f"[{k}:a]volume=0.5,aformat=sample_rates=44100:channel_layouts=stereo[stat]")
+    mix_in.append("[stat]")
+    if voice_label:
+        mix_in.insert(0, voice_label)
+    filters.append("".join(mix_in) + f"amix=inputs={len(mix_in)}:normalize=0:duration=longest,"
+                   f"apad=whole_dur={total},atrim=0:{total},alimiter=limit=0.95[a]")
     cmd = ["ffmpeg", "-y", "-loglevel", "error"] + inputs + [
-        "-filter_complex", ";".join(filters), "-map", "[a]", "-c:a", "aac", "-b:a", "160k", out]
+        "-filter_complex", ";".join(filters), "-map", "[a]", "-c:a", "pcm_s16le", out]
     subprocess.run(cmd, check=True)
     return out
 
 
 # ---------------------------------------------------------------- main
-def render(story_path, silent=False):
+def render(story_path, silent=False, fake_voice=False):
     story = json.load(open(story_path))
     sid = story["id"]
     lines = story["lines"]
@@ -272,27 +318,27 @@ def render(story_path, silent=False):
             durations.append(estimate_duration(ln["text"]))
         else:
             wp = os.path.join(tmp, f"line{i:02d}.wav")
-            durations.append(voice_for_line(ln["text"], wp))
+            fn = fake_voice_for_line if fake_voice else voice_for_line
+            durations.append(fn(ln["text"], wp))
             wavs.append(wp)
     segs, speech_end = build_timeline(lines, durations)
-    end_len = 2.5
-    total = speech_end + end_len
-    audio = build_audio(sid, lines, wavs, segs, total, silent)
+    total = speech_end + 2.5
+    seed = story.get("seed", 7)
+    audio = build_audio(sid, wavs, segs, total, silent, seed)
 
-    rng = np.random.default_rng(story.get("seed", 7))
+    rng = np.random.default_rng(seed)
     code = story.get("file_code", sid.upper())
     out = os.path.join(OUT_DIR, sid + ".mp4")
     n_frames = int(total * FPS)
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", audio,
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p",
-           "-c:a", "copy", "-shortest", "-movflags", "+faststart", out]
+           "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for i in range(n_frames):
         t = i / FPS
         if t >= speech_end:
-            fr = end_card(i, n_frames)
-            fr = scanlines(noise(fr, 0.08, rng))
+            fr = scanlines(noise(end_card(i, n_frames), 0.08, rng))
         else:
             fr = frame_at(t, segs, speech_end, code, rng)
         p.stdin.write(fr.tobytes())
@@ -308,10 +354,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("story", help="path to story .json or 'all'")
     ap.add_argument("--silent", action="store_true", help="skip the voice (quick look-test)")
+    ap.add_argument("--fake-voice", action="store_true", help="beeps instead of the voice (tests the mix)")
     args = ap.parse_args()
     if args.story == "all":
         paths = sorted(glob.glob(os.path.join(ROOT, "channels", "*", "stories", "*.json")))
     else:
         paths = [args.story]
     for sp in paths:
-        render(sp, silent=args.silent)
+        render(sp, silent=args.silent, fake_voice=args.fake_voice)

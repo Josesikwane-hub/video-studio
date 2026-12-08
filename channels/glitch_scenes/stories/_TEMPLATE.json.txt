@@ -12,8 +12,17 @@ Keep every story ORIGINAL and keep each Short around 10-12 lines (about 40-55 se
   "description": "One line hook. #horror #creepy #glitch #shorts",
   "tags": ["horror shorts", "glitch horror"],
   "lines": [
-    {"text": "Hook line: the first 2 seconds decide if people stay.", "pause": 0.8},
-    {"text": "Build the situation.", "pause": 0.7},
-    {"text": "Twist or cliffhanger last.", "pause": 1.5}
+    {"text": "Hook line: the first 2 seconds decide if people stay.", "pause": 0.8, "scene": "screen"},
+    {"text": "Build the situation.", "pause": 0.7, "scene": "attic"},
+    {"text": "Twist or cliffhanger last.", "pause": 1.5, "scene": "eyes"}
   ]
 }
+
+SCENES you can use in "scene" (each is animated artwork drawn in code):
+  attic, console, screen, progress, clock, bedroom, popup, controller, eyes, corridor, rain, static
+Optional "scene_text" changes the words inside a scene:
+  screen: a name for the save slot, or "CONTINUE"     clock: e.g. "03:14"
+  popup: the message                                  rain: big red word in the middle
+  progress: heading above the bar                     bedroom: "door" shows something in the doorway
+Music is generated automatically and gets darker and faster as the story goes on.
+Optional "danger" (0 to 1) on a line sets how tense it is; by default it rises steadily.

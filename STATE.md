@@ -21,7 +21,8 @@ Last updated: 2026-12-08 (evening)
 | gs001_save_file | pink | First Short written. Render, review, post. |
 
 ## Done so far
-- Render pipeline (render/render.py): typewriter text, RGB split, screen tears, flicker, scanlines, REC HUD, end card, Piper voice with pitch drop, echo on tense lines, static + hum bed.
+- Render pipeline (render/render.py): typewriter text, RGB split, screen tears, flicker, scanlines, REC HUD, end card, Piper voice with pitch drop, echo on tense lines.
+- v2 (owner said v1 was dull): animated pixel-art scenes per line (render/scenes.py: attic, console, screen, progress, clock, bedroom, popup, controller, eyes, corridor, rain, static) chosen with "scene" in each story line; procedural dark-ambient music (render/music.py) that builds with tension and dips under the voice. All original, generated in code.
 - Silent test render checked locally (1080x1920, 24 fps, ~49 s).
 - Project pushed to GitHub (Josesikwane-hub/video-studio, main). First workflow run passed all steps (voice download + render). Claude could not download the MP4, so voice quality is NOT yet judged by anyone - owner must listen.
 - GitHub Actions workflow (manual "Run workflow" button) -> downloadable videos + tracker.html.
