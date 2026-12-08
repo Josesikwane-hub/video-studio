@@ -91,10 +91,25 @@ def synth_music(total, segs, seed, out_path, level=0.55):
     mask = _smooth(mask, int(0.3 * SR))
     music *= 1 - 0.6 * mask
 
-    # fade in/out, normalise, light stereo spread
+    # fade in/out, normalise
     env = np.minimum(1, t / 1.5) * np.minimum(1, (total - t) / 1.5)
     music *= env
     music = music / (np.max(np.abs(music)) + 1e-9) * level
+
+    # jump-scare sting when a monster appears (added after ducking so it cuts through the voice)
+    for s in segs:
+        if s.get("monster"):
+            s0 = int(s["start"] * SR)
+            m = int(1.4 * SR)
+            tt = np.arange(m) / SR
+            boom = np.sin(2 * np.pi * (70 - 38 * np.minimum(tt, 1.0)) * tt) * np.exp(-tt / 0.5)
+            screech = np.sin(2 * np.pi * (1500 - 1100 * np.minimum(tt / 0.5, 1)) * tt) * np.exp(-tt / 0.18) * 0.35
+            crash = rng.uniform(-1, 1, m) * np.exp(-tt / 0.07) * 0.5
+            sting = (boom * 0.9 + screech + crash) * 0.55
+            e0 = min(len(music), s0 + m)
+            if s0 < len(music):
+                music[s0:e0] += sting[: e0 - s0]
+    music = np.clip(music, -1, 1)
     right = np.roll(music, 700)
     stereo = np.stack([music, right], axis=1)
     pcm = (np.clip(stereo, -1, 1) * 32767).astype(np.int16)

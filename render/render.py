@@ -203,6 +203,7 @@ def build_timeline(lines, durations):
                          text=ln["text"],
                          danger=ln.get("danger", i / max(1, len(lines) - 1)),
                          scene=ln.get("scene", "static"),
+                         monster=ln.get("scene", "static") in monsters.MONSTER_SCENES,
                          scene_text=ln.get("scene_text", "")))
         t += dur + pause
     return segs, t
@@ -211,7 +212,11 @@ def build_timeline(lines, durations):
 def draw_scene(seg, t, rng, danger):
     prog = min(1.0, max(0.0, (t - seg["start"]) / max(0.1, seg["end"] - seg["start"])))
     arr = scenes.render_scene(seg["scene"], t, prog, danger, rng, seg["scene_text"])
+    age = max(0.0, t - seg["start"])
     z = 1.0 + 0.10 * prog                       # slow push-in on every scene
+    if seg.get("monster"):                      # jump-scare: sudden zoom that settles
+        z += 0.28 * max(0.0, 1 - age / 0.45)
+        arr = np.clip(arr * (1 + 1.2 * max(0.0, 1 - age / 0.12)), 0, 255)
     cw, ch = int(scenes.CW / z), int(scenes.CH / z)
     x0, y0 = (scenes.CW - cw) // 2, (scenes.CH - ch) // 2
     img = Image.fromarray(arr[y0:y0 + ch, x0:x0 + cw].astype(np.uint8)).resize((W, H), Image.NEAREST)
@@ -232,7 +237,7 @@ def frame_at(t, segs, total, code, rng):
         shown = int(len(seg["text"]) * prog)
         frame = blend(frame, make_text_layer(seg["text"], shown, danger))
 
-    fresh = bool(seg) and (t - seg["start"]) < 0.14       # glitch jolt when the scene changes
+    fresh = bool(seg) and (t - seg["start"]) < (0.40 if seg.get("monster") else 0.14)   # glitch jolt on scene change
     burst = fresh or rng.random() < (0.04 + 0.22 * danger)
     shift = int(4 + 26 * danger) if burst else int(2 + 6 * danger)
     frame = rgb_split(frame, shift)
