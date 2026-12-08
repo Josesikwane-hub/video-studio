@@ -16,7 +16,7 @@ from scenes import CH, CW, dust, font, new
 # ------------------------------------------------------------------ 1. THE TIDE
 def monster_tide(t, prog, danger, rng, text):
     """In the dark you only see glowing eyes and teeth. Each lightning flash shows more of it."""
-    ph = (t * 1.1) % 2.6
+    ph = (t * 1.1) % (2.6 - 1.0 * prog)                      # lightning gets more frequent as it rises
     flash = ph < 0.2 or 0.3 < ph < 0.4                      # double-flicker lightning
     im, d = new((4, 9, 12))
     lift = 55 if flash else 0
@@ -37,6 +37,9 @@ def monster_tide(t, prog, danger, rng, text):
     rise = ease * ease * (3 - 2 * ease)
     cx = 135 + int(math.sin(t * 0.8) * 3)
     cy = 410 - int(188 * rise) - int(3 * math.sin(t * 1.5))
+    if prog > 0.8:                                           # it twitches when it is fully up
+        cx += int(rng.integers(-2, 3))
+        cy += int(rng.integers(-2, 3))
     skin = (62, 76, 84)
 
     if prog > 0.45:                                          # long arms reach up out of the water
@@ -49,6 +52,15 @@ def monster_tide(t, prog, danger, rng, text):
             for f in range(3):
                 d.line([hand, (hand[0] + side * (-16 + f * 14), hand[1] - 28 - f * 3)], fill=col(skin), width=3)
 
+    if prog > 0.7:                                           # a second, smaller pair of arms
+        reach2 = min(1.0, (prog - 0.7) / 0.25)
+        for side in (-1, 1):
+            base = (cx + side * 88, horizon + 14)
+            elbow = (cx + side * (116 + 5 * math.sin(t * 1.7)), horizon - 28 * reach2)
+            hand = (cx + side * (90 + 7 * math.sin(t * 2.1 + side)), horizon - 88 * reach2)
+            d.line([base, elbow, hand], fill=col(skin), width=7)
+            for f in range(3):
+                d.line([hand, (hand[0] + side * (-10 + f * 10), hand[1] - 20)], fill=col(skin), width=2)
     body, dark = col(skin), col((20, 27, 32))
     d.ellipse((cx - 98, cy + 30, cx + 98, cy + 240), fill=body)                                 # hulking mass below the head
     d.ellipse((cx - 106, cy - 88, cx + 106, cy + 84), fill=body, outline=dark, width=2)         # bulbous head
@@ -64,19 +76,27 @@ def monster_tide(t, prog, danger, rng, text):
     for ring, (sc, cl) in enumerate(((1.0, (208, 210, 198)), (0.70, (182, 184, 172)), (0.42, (144, 146, 134)))):
         n = 18 - ring * 4                                                                       # rings of teeth, pointing inward
         for i in range(n):
-            a = 2 * math.pi * i / n + ring * 0.2
+            a = 2 * math.pi * i / n + ring * 0.2 + (t * 0.7 if ring % 2 == 0 else -t * 0.9)   # the rings slowly turn
             p1 = (mx + math.cos(a - 0.11) * rx * sc, my + math.sin(a - 0.11) * ry * sc)
             p2 = (mx + math.cos(a + 0.11) * rx * sc, my + math.sin(a + 0.11) * ry * sc)
             tip = (mx + math.cos(a) * rx * (sc - 0.20), my + math.sin(a) * ry * (sc - 0.20))
             d.polygon([p1, p2, tip], fill=cl if flash else col(cl, 0.7))
     d.ellipse((mx - 9, my - 6, mx + 9, my + 6), fill=(0, 0, 0))                                 # throat
+    for i in range(5):                                                                          # drool
+        x = mx - 40 + i * 20
+        d.line((x, my + ry - 2, x, my + ry + 8 + int(14 * math.sin(t * 2 + i) ** 2) + jaw // 2), fill=col((150, 170, 160)), width=1)
 
     pulse = 0.65 + 0.35 * math.sin(t * 6)
-    for ex, ey, r in ((cx - 46, cy - 14, 19), (cx + 42, cy - 20, 16), (cx - 2, cy - 52, 7),     # five red eyes, never matching
-                      (cx + 80, cy - 2, 8), (cx - 84, cy - 30, 6)):
+    eyes = ((cx - 46, cy - 14, 19), (cx + 42, cy - 20, 16), (cx - 2, cy - 52, 7),             # five red eyes, never matching
+            (cx + 80, cy - 2, 8), (cx - 84, cy - 30, 6))
+    for e, (ex, ey, r) in enumerate(eyes):
         for rr, c in ((r + 10, (30, 0, 0)), (r + 5, (80, 0, 0)), (r, (150, 8, 8)), (int(r * 0.6), (int(255 * pulse), 30, 24))):
             d.ellipse((ex - rr, ey - rr, ex + rr, ey + rr), fill=c)
-        d.ellipse((ex - max(1, r // 8), ey - r, ex + max(1, r // 8), ey + r), fill=(6, 0, 0))
+        sw = 1 + int(2 * (0.5 + 0.5 * math.sin(t * 4 + e)))                                     # pupils open and shut
+        d.ellipse((ex - sw, ey - r, ex + sw, ey + r), fill=(6, 0, 0))
+        if (t * 0.9 + e * 0.37) % 4.0 < 0.12:                                                   # eyes blink out of step
+            d.ellipse((ex - r - 11, ey - r - 11, ex + r + 11, ey + r + 11), fill=body)
+            d.line((ex - r, ey, ex + r, ey), fill=(150, 8, 8), width=2)
 
     pts = [(x, horizon + 12 + int(math.sin(x * 0.06 + t * 2.2) * 4)) for x in range(0, CW + 10, 10)]
     d.polygon(pts + [(CW, CH), (0, CH)], fill=(5, 14, 19))                                      # water hides what is below

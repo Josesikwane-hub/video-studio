@@ -284,11 +284,78 @@ def scene_static(t, prog, danger, rng, text):
     return Image.fromarray(arr)
 
 
+def scene_lake(t, prog, danger, rng, text):
+    out = text == "out"                                    # "out" = the dock light has gone dark
+    im, d = new((3, 6, 11))
+    for y in range(0, 270, 6):
+        d.rectangle((0, y, CW, y + 6), fill=(6, 10 + y // 20, 20 + y // 12))
+    for (sx, sy) in ((30, 40), (80, 90), (150, 30), (230, 70), (110, 140), (60, 190), (240, 160)):
+        d.point((sx, sy), fill=(200, 200, 220) if int(t * 2 + sx) % 5 else (90, 90, 110))
+    d.ellipse((188, 70, 218, 100), fill=(214, 220, 226))
+    d.polygon([(0, 270), (0, 230), (22, 250), (40, 215), (60, 252), (90, 225), (120, 255), (160, 220), (190, 250), (230, 222), (270, 245), (270, 270)], fill=(2, 4, 6))
+    d.rectangle((0, 270, CW, CH), fill=(3, 8, 12) if out else (6, 14, 22))
+    for j in range(6):                                     # moon streaks on the water
+        d.line((190 - j * 3 + int(math.sin(t * 1.5 + j) * 3), 280 + j * 12, 214 + j * 3 + int(math.sin(t * 1.5 + j) * 3), 280 + j * 12), fill=(40, 52, 62))
+    d.rectangle((105, 330, 165, CH), fill=(36, 26, 18))                  # the dock
+    for y in range(330, CH, 18):
+        d.line((105, y, 165, y), fill=(20, 14, 10))
+    if not out:
+        for j in range(7):                                                # lamp light shimmering on the water
+            w = 10 + j * 7
+            d.line((175 - w // 2 + int(math.sin(t * 2 + j) * 3), 296 + j * 9, 175 + w // 2 + int(math.sin(t * 2 + j) * 3), 296 + j * 9), fill=(110, 90, 28), width=2)
+        for r, c in ((46, (30, 24, 8)), (32, (70, 56, 16)), (18, (140, 112, 30))):
+            d.ellipse((161 - r, 288 - r, 161 + r, 288 + r), fill=c)
+    d.rectangle((158, 292, 164, 345), fill=(30, 22, 16))                 # lamp post
+    d.rectangle((150, 282, 172, 292), fill=(30, 22, 16))
+    if not out:
+        d.ellipse((154, 280, 168, 294), fill=(255, 226, 130))
+    else:
+        d.ellipse((155, 283, 167, 295), fill=(22, 20, 18))
+    dust(d, t, n=30, col=(80, 90, 100))
+    return im
+
+
+def scene_window(t, prog, danger, rng, text):
+    im, d = new((14, 10, 12))
+    d.rectangle((60, 100, 210, 320), fill=(52, 36, 26))
+    d.rectangle((70, 110, 200, 310), fill=(10, 18, 34))
+    d.ellipse((150, 130, 176, 156), fill=(210, 216, 224))                # moon
+    for k in range(3):                                                    # branches moving in the wind
+        sway = math.sin(t * 1.2 + k) * 6
+        d.line((70, 180 + k * 40, 120 + sway, 210 + k * 30, 170 + sway, 190 + k * 40), fill=(4, 6, 10), width=3)
+    d.line((135, 110, 135, 310), fill=(52, 36, 26), width=4)
+    d.line((70, 210, 200, 210), fill=(52, 36, 26), width=4)
+    d.polygon([(30, 90), (84, 90), (74, 340), (30, 360)], fill=(70, 22, 28))
+    d.polygon([(240, 90), (186, 90), (196, 340), (240, 360)], fill=(60, 18, 24))
+    d.rectangle((50, 330, 220, 345), fill=(40, 28, 20))                  # sill
+    dust(d, t, n=25)
+    return im
+
+
+def scene_door(t, prog, danger, rng, text):
+    im, d = new((10, 8, 10))
+    d.rectangle((70, 80, 200, 424), fill=(46, 30, 22), outline=(24, 16, 12), width=3)
+    for (x0, y0, x1, y1) in ((84, 96, 186, 220), (84, 236, 186, 330), (84, 344, 186, 410)):
+        d.rectangle((x0, y0, x1, y1), outline=(30, 20, 15), width=2)
+    d.ellipse((174, 258, 186, 270), fill=(170, 138, 50))                 # knob
+    flick = 0.7 + 0.3 * math.sin(t * 9) if danger > 0.5 else 1.0
+    c = (int(250 * flick), int(214 * flick), int(110 * flick))
+    d.rectangle((70, 424, 200, 431), fill=c)                             # light under the door
+    d.polygon([(70, 431), (200, 431), (240, 480), (30, 480)], fill=(int(60 * flick), int(50 * flick), int(24 * flick)))
+    if prog > 0.45 and danger > 0.4:                                      # two shadows stand on the other side
+        d.rectangle((108, 424, 124, 431), fill=(8, 6, 6))
+        d.rectangle((146, 424, 162, 431), fill=(8, 6, 6))
+    d.rectangle((0, 431, CW, CH), fill=(14, 11, 10), outline=None)
+    d.polygon([(70, 431), (200, 431), (240, 480), (30, 480)], fill=(int(60 * flick), int(50 * flick), int(24 * flick)))
+    return im
+
+
 SCENES = {
     "attic": scene_attic, "console": scene_console, "screen": scene_screen,
     "progress": scene_progress, "clock": scene_clock, "bedroom": scene_bedroom,
     "popup": scene_popup, "controller": scene_controller, "eyes": scene_eyes,
     "corridor": scene_corridor, "rain": scene_rain, "static": scene_static,
+    "lake": scene_lake, "window": scene_window, "door": scene_door,
 }
 
 

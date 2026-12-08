@@ -15,10 +15,14 @@ Last updated: 2026-12-08 (evening)
 - pink = needs the owner, glowing = Claude is editing, green = done/posted
 - Set by the "status" field in each story .json. tracker.html is rebuilt by the render workflow.
 
-## Stories
-| id | status | notes |
-|----|--------|-------|
-| gs001_save_file | pink | First Short written. Render, review, post. |
+## Stories (Week 1; suggested posting order = number order)
+| id | monster | status | notes |
+|----|---------|--------|-------|
+| gs001_save_file | The Long Man (ENTITY-02) | pink | Render, watch, post. |
+| gs002_dock_light | The Tide (ENTITY-01) | pink | Render, watch, post. |
+| gs003_channel_zero | Static (ENTITY-03) | pink | Render, watch, post. |
+| gs004_look_up | The Crawler (ENTITY-04) | pink | Render, watch, post. |
+Rotation rule: each week every monster appears once; never the same monster in two videos in a row. Week 2 should use a different order (e.g. 3,1,4,2).
 
 ## Done so far
 - Render pipeline (render/render.py): typewriter text, RGB split, screen tears, flicker, scanlines, REC HUD, end card, Piper voice with pitch drop, echo on tense lines.
@@ -30,7 +34,7 @@ Last updated: 2026-12-08 (evening)
 ## Monster cast (drawn in render/monsters.py, details in channels/glitch_scenes/monsters.json)
 - ENTITY-01 The Tide (scene "tide", based on owner's top video creature), ENTITY-02 The Long Man ("longman"), ENTITY-03 Static ("static_tv"), ENTITY-04 The Crawler ("crawler").
 - Plan: each of the 4 videos a week features one monster in 1-2 lines near the end; rotate so none repeats back to back.
-- Owner approved the concept; preview of the drawings sent for review. Owner may later add their own photoreal creature images via a planned "image" option.
+- Owner approved all four; The Tide was redesigned twice (v3 scarier: five eyes, ringed teeth, lightning reveal, extra arms) and owner asked for it scarier still; v3.1 pass done. Owner may later add their own photoreal creature images via a planned "image" option.
 
 ## NEXT STEPS
 1. Owner downloads artifact 'videos-and-tracker' from the latest run in the Actions tab and watches gs001.
@@ -40,3 +44,5 @@ Last updated: 2026-12-08 (evening)
 4. Write stories 002-004 (week one) using the monster rotation; each with a different plot, title, description, tags. Story 001 has no monster yet (could add one).
 5. Gather details for the kids' channel and build its template.
 6. Keep uploads consistent (4/week). YPP targets: see README "Monetization notes".
+
+## Extra scenes added in week 1: lake (use scene_text "out" for dock light off), window, door.

@@ -1,23 +1,83 @@
 {
   "id": "gs001_save_file",
-  "file_code": "GS-001 // CORRUPTED",
+  "file_code": "GS-001 // ENTITY-02",
   "status": "pink",
-  "note": "Needs you: re-run the render (now with music and scenes), watch it, then upload to YouTube Shorts.",
+  "note": "Week 1, video 1. Monster: The Long Man (doorway). Needs you: watch the render, then post.",
   "seed": 13,
   "title": "Never Open a Save File With Your Name On It #shorts",
   "description": "You found an old console. It has one save file. It has your name. #horror #creepy #glitch #scarystories #shorts",
-  "tags": ["horror shorts", "glitch horror", "creepy stories", "scary stories", "haunted console"],
+  "tags": [
+    "horror shorts",
+    "glitch horror",
+    "creepy stories",
+    "scary stories",
+    "haunted console"
+  ],
   "lines": [
-    {"text": "Never open a save file that has your name on it.", "pause": 0.8, "scene": "screen"},
-    {"text": "I found my old console in the attic.", "pause": 0.6, "scene": "attic"},
-    {"text": "One save file. Named after me.", "pause": 0.7, "scene": "console"},
-    {"text": "Completion: one hundred percent.", "pause": 0.8, "scene": "progress"},
-    {"text": "But I have never played this game.", "pause": 0.8, "scene": "rain", "scene_text": "NEVER"},
-    {"text": "The last save was last night. Three fourteen A M.", "pause": 0.9, "scene": "clock"},
-    {"text": "I pressed continue.", "pause": 1.0, "scene": "screen", "scene_text": "CONTINUE"},
-    {"text": "The screen showed my bedroom, from above the door.", "pause": 0.9, "scene": "bedroom"},
-    {"text": "My character was lying in bed. Asleep.", "pause": 1.0, "scene": "bedroom", "scene_text": "door"},
-    {"text": "Then a message appeared. Player two has joined.", "pause": 1.2, "scene": "popup", "scene_text": "PLAYER 2 HAS JOINED"},
-    {"text": "Behind me, I heard a second controller click on.", "pause": 1.5, "scene": "controller"}
-  ]
+    {
+      "text": "Never open a save file that has your name on it.",
+      "pause": 0.8,
+      "scene": "screen"
+    },
+    {
+      "text": "I found my old console in the attic.",
+      "pause": 0.6,
+      "scene": "attic"
+    },
+    {
+      "text": "One save file. Named after me.",
+      "pause": 0.7,
+      "scene": "console"
+    },
+    {
+      "text": "Completion: one hundred percent.",
+      "pause": 0.8,
+      "scene": "progress"
+    },
+    {
+      "text": "But I have never played this game.",
+      "pause": 0.8,
+      "scene": "rain",
+      "scene_text": "NEVER"
+    },
+    {
+      "text": "The last save was last night. Three fourteen A M.",
+      "pause": 0.9,
+      "scene": "clock"
+    },
+    {
+      "text": "I pressed continue.",
+      "pause": 1.0,
+      "scene": "screen",
+      "scene_text": "CONTINUE"
+    },
+    {
+      "text": "The screen showed my bedroom, from above the door.",
+      "pause": 0.9,
+      "scene": "bedroom"
+    },
+    {
+      "text": "My character was lying in bed. Asleep.",
+      "pause": 1.0,
+      "scene": "bedroom",
+      "scene_text": "door"
+    },
+    {
+      "text": "And something tall was standing in the doorway.",
+      "pause": 1.0,
+      "scene": "longman"
+    },
+    {
+      "text": "Then a message appeared. Player two has joined.",
+      "pause": 1.2,
+      "scene": "popup",
+      "scene_text": "PLAYER 2 HAS JOINED"
+    },
+    {
+      "text": "Behind me, I heard a second controller click on.",
+      "pause": 1.5,
+      "scene": "controller"
+    }
+  ],
+  "monster": "longman"
 }

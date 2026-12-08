@@ -1,0 +1,70 @@
+{
+  "id": "gs004_look_up",
+  "file_code": "GS-004 // ENTITY-04",
+  "status": "pink",
+  "monster": "crawler",
+  "seed": 44,
+  "note": "Week 1, video 4. Monster: The Crawler. Needs you: watch the render, then post.",
+  "title": "Why Is My Dog Staring At The Ceiling? #shorts",
+  "description": "He stopped barking at the door. Now he only stares at one corner of the ceiling. #horror #creepy #scarystories #dog #shorts",
+  "tags": [
+    "horror shorts",
+    "creepy dog",
+    "scary stories",
+    "glitch horror",
+    "ceiling"
+  ],
+  "lines": [
+    {
+      "text": "My dog never barks at the door anymore.",
+      "pause": 0.8,
+      "scene": "door"
+    },
+    {
+      "text": "Now he only stares at one corner of the ceiling.",
+      "pause": 0.8,
+      "scene": "bedroom"
+    },
+    {
+      "text": "Every night. Never blinking.",
+      "pause": 0.7,
+      "scene": "window"
+    },
+    {
+      "text": "I looked up once. There was nothing there.",
+      "pause": 0.9,
+      "scene": "bedroom"
+    },
+    {
+      "text": "But last night, he started to shake.",
+      "pause": 0.8,
+      "scene": "door"
+    },
+    {
+      "text": "The shadow in that corner was a little bigger than before.",
+      "pause": 0.9,
+      "scene": "clock",
+      "scene_text": "02:47"
+    },
+    {
+      "text": "I told myself not to look up.",
+      "pause": 0.8,
+      "scene": "bedroom"
+    },
+    {
+      "text": "Then the ceiling creaked. Right above my pillow.",
+      "pause": 1.0,
+      "scene": "window"
+    },
+    {
+      "text": "So I looked up.",
+      "pause": 0.8,
+      "scene": "crawler"
+    },
+    {
+      "text": "It was already looking back, hanging upside down, smiling.",
+      "pause": 1.6,
+      "scene": "crawler"
+    }
+  ]
+}

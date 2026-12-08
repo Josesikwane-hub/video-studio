@@ -1,0 +1,67 @@
+{
+  "id": "gs002_dock_light",
+  "file_code": "GS-002 // ENTITY-01",
+  "status": "pink",
+  "monster": "tide",
+  "seed": 21,
+  "note": "Week 1, video 2. Monster: The Tide. Needs you: watch the render, then post.",
+  "title": "Grandpa's One Rule At The Lake #shorts",
+  "description": "Grandpa had one rule: never turn off the dock light. Tonight the bulb burned out. #horror #creepy #scarystories #lakehorror #shorts",
+  "tags": [
+    "horror shorts",
+    "lake horror",
+    "creepy stories",
+    "scary stories",
+    "glitch horror"
+  ],
+  "lines": [
+    {
+      "text": "My grandfather had one rule at the lake. Never turn off the dock light.",
+      "pause": 0.9,
+      "scene": "lake"
+    },
+    {
+      "text": "I always thought he was just afraid of the dark.",
+      "pause": 0.7,
+      "scene": "window"
+    },
+    {
+      "text": "Last night, the bulb burned out.",
+      "pause": 0.8,
+      "scene": "lake",
+      "scene_text": "out"
+    },
+    {
+      "text": "I told myself it was only a bulb.",
+      "pause": 0.7,
+      "scene": "lake",
+      "scene_text": "out"
+    },
+    {
+      "text": "Then every frog and cricket went silent.",
+      "pause": 0.9,
+      "scene": "lake",
+      "scene_text": "out"
+    },
+    {
+      "text": "The water was perfectly still. Too still.",
+      "pause": 0.9,
+      "scene": "window"
+    },
+    {
+      "text": "I ran inside for a spare bulb.",
+      "pause": 0.8,
+      "scene": "door"
+    },
+    {
+      "text": "Through the window, I saw two red lights, floating where the dock light used to shine.",
+      "pause": 1.0,
+      "scene": "tide"
+    },
+    {
+      "text": "They blinked. And the water began to rise.",
+      "pause": 1.6,
+      "scene": "tide"
+    }
+  ]
+}

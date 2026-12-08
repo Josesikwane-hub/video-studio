@@ -1,0 +1,66 @@
+{
+  "id": "gs003_channel_zero",
+  "file_code": "GS-003 // ENTITY-03",
+  "status": "pink",
+  "monster": "static",
+  "seed": 33,
+  "note": "Week 1, video 3. Monster: Static. Needs you: watch the render, then post.",
+  "title": "My TV Only Gets One Channel After Midnight #shorts",
+  "description": "Channel zero. Just static. Until the static started to look back. #horror #creepy #scarystories #glitch #shorts",
+  "tags": [
+    "horror shorts",
+    "creepy tv",
+    "glitch horror",
+    "scary stories",
+    "static"
+  ],
+  "lines": [
+    {
+      "text": "My old TV only gets one channel after midnight.",
+      "pause": 0.8,
+      "scene": "clock",
+      "scene_text": "00:00"
+    },
+    {
+      "text": "Channel zero. Just static.",
+      "pause": 0.7,
+      "scene": "static"
+    },
+    {
+      "text": "I leave it on because the hiss helps me sleep.",
+      "pause": 0.8,
+      "scene": "bedroom"
+    },
+    {
+      "text": "Last night, the static started to move.",
+      "pause": 0.8,
+      "scene": "static"
+    },
+    {
+      "text": "It formed small circles. Slowly. Like it was learning something.",
+      "pause": 0.9,
+      "scene": "static"
+    },
+    {
+      "text": "I told myself it was only noise.",
+      "pause": 0.8,
+      "scene": "clock",
+      "scene_text": "03:03"
+    },
+    {
+      "text": "So I pressed the power button. Nothing happened.",
+      "pause": 0.9,
+      "scene": "static"
+    },
+    {
+      "text": "The circles were eyes. Hundreds of them, all looking at my bed.",
+      "pause": 1.0,
+      "scene": "static_tv"
+    },
+    {
+      "text": "Then one pressed against the glass, and blinked.",
+      "pause": 1.6,
+      "scene": "static_tv"
+    }
+  ]
+}
