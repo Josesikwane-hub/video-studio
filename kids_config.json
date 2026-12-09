@@ -1,0 +1,9 @@
+{
+  "voice_model": "voices/en_US-hfc_female-medium.onnx",
+  "voice_download_base": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/hfc_female/medium/en_US-hfc_female-medium",
+  "voice_licence_checked": false,
+  "length_scale": 0.95,
+  "pitch": 1.06,
+  "music_level": 0.5,
+  "recorded_voice_dir": "voice_recordings"
+}

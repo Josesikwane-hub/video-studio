@@ -4,14 +4,17 @@ on:
   workflow_dispatch:
     inputs:
       story:
-        description: "Story file to render (e.g. channels/glitch_scenes/stories/001_save_file.json) or 'all'"
+        description: "'all' (everything), 'glitch' (Glitch_Scenes only), 'kids' (Tiny Wiggle Tales only), or a path to one story .json"
         required: true
         default: "all"
+
+permissions:
+  contents: write      # lets the run publish a Release with one download link per video
 
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -25,17 +28,29 @@ jobs:
           sudo apt-get install -y ffmpeg fonts-dejavu-core
           pip install -r requirements.txt
 
-      - name: Download voice
+      - name: Download voices
         run: |
           mkdir -p voices
-          BASE=$(python -c "import json;print(json.load(open('config.json'))['voice_download_base'])")
-          curl -L --fail -o voices/en_GB-alan-medium.onnx "$BASE.onnx"
-          curl -L --fail -o voices/en_GB-alan-medium.onnx.json "$BASE.onnx.json"
+          for CFG in config.json kids_config.json; do
+            BASE=$(python -c "import json;print(json.load(open('$CFG'))['voice_download_base'])")
+            MODEL=$(python -c "import json;print(json.load(open('$CFG'))['voice_model'])")
+            curl -L --fail -o "$MODEL" "$BASE.onnx"
+            curl -L --fail -o "$MODEL.json" "$BASE.onnx.json"
+          done
 
       - name: Render
         env:
           STORY: ${{ github.event.inputs.story }}
-        run: python render/render.py "$STORY"
+        run: |
+          case "$STORY" in
+            all)    python render/render.py all; python kids/render_kids.py all ;;
+            glitch) python render/render.py all ;;
+            kids)   python kids/render_kids.py all ;;
+            *)      case "$STORY" in
+                      *kids_stories*) python kids/render_kids.py "$STORY" ;;
+                      *)              python render/render.py "$STORY" ;;
+                    esac ;;
+          esac
 
       - name: Build tracker
         run: python render/build_tracker.py
@@ -45,6 +60,14 @@ jobs:
           mkdir -p results
           cp output/*.mp4 results/ || true
           cp tracker.html results/
+
+      - name: Publish Release (one tap-to-download link per video)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="videos-${{ github.run_number }}"
+          gh release create "$TAG" results/* --title "Videos run ${{ github.run_number }}" \
+            --notes "Tap a .mp4 to download it, then post it. tracker.html is the colour tracker."
 
       - uses: actions/upload-artifact@v4
         with:

@@ -363,7 +363,7 @@ if __name__ == "__main__":
     ap.add_argument("--fake-voice", action="store_true", help="beeps instead of the voice (tests the mix)")
     args = ap.parse_args()
     if args.story == "all":
-        paths = sorted(glob.glob(os.path.join(ROOT, "channels", "*", "stories", "*.json")))
+        paths = sorted(glob.glob(os.path.join(ROOT, "channels", "glitch_scenes", "stories", "*.json")))
     else:
         paths = [args.story]
     for sp in paths:

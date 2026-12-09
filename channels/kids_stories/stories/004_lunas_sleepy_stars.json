@@ -1,0 +1,175 @@
+{
+  "id": "tw004_lunas_sleepy_stars",
+  "status": "pink",
+  "seed": 44,
+  "music": "calm",
+  "lesson": "A calm bedtime routine: counting stars, a deep breath, and sleep.",
+  "note": "Week 1, story 4 (bedtime). Voice licence not yet verified; or record your own narration. Mark as made for kids on upload.",
+  "title": "Luna's Sleepy Stars | Bedtime Story for Toddlers | Tiny Wiggle Tales",
+  "description": "It is bedtime in Giggle Grove, but Luna the bunny cannot sleep. Tiny Wiggle and friends count the stars with her until her eyes feel heavy. A calm bedtime story for toddlers. Wiggle wiggle, giggle giggle!",
+  "tags": [
+    "tiny wiggle tales",
+    "kids stories",
+    "toddler stories",
+    "bedtime stories for kids",
+    "animal stories for kids",
+    "learning for toddlers",
+    "bedtime story",
+    "lullaby"
+  ],
+  "lines": [
+    {
+      "text": "The sun went down in Giggle Grove. The sky turned pink and purple.",
+      "scene": "star_hill",
+      "chars": [
+        "luna"
+      ],
+      "pause": 1.1,
+      "speaker": "luna"
+    },
+    {
+      "text": "It was bedtime. But Luna the bunny could not sleep.",
+      "scene": "star_hill",
+      "chars": [
+        "luna"
+      ],
+      "pause": 1.1,
+      "speaker": "luna",
+      "mood": "surprised"
+    },
+    {
+      "text": "Tiny Wiggle wiggled up the hill, very slowly. Wiggle, wiggle.",
+      "scene": "star_hill",
+      "chars": [
+        "wiggle",
+        "luna"
+      ],
+      "pause": 1.1,
+      "speaker": "wiggle"
+    },
+    {
+      "text": "Hello, Luna. Why are you awake? I cannot sleep, whispered Luna.",
+      "scene": "star_hill",
+      "chars": [
+        "wiggle",
+        "luna"
+      ],
+      "pause": 1.1,
+      "speaker": "luna"
+    },
+    {
+      "text": "Let us count the stars, said Tiny Wiggle. One little star. Twinkle, twinkle.",
+      "scene": "star_hill",
+      "chars": [
+        "wiggle",
+        "luna"
+      ],
+      "pause": 1.2,
+      "speaker": "wiggle"
+    },
+    {
+      "text": "Two little stars. Twinkle, twinkle. Three little stars.",
+      "scene": "star_hill",
+      "chars": [
+        "wiggle",
+        "luna"
+      ],
+      "pause": 1.2,
+      "speaker": "luna"
+    },
+    {
+      "text": "Pip waddled up the hill. Four little stars, quacked Pip, very quietly.",
+      "scene": "star_hill",
+      "chars": [
+        "wiggle",
+        "luna",
+        "pip"
+      ],
+      "pause": 1.2,
+      "speaker": "pip"
+    },
+    {
+      "text": "Bo came with his blanket. Five little stars, said Bo, with a yawn.",
+      "scene": "star_hill",
+      "chars": [
+        "wiggle",
+        "luna",
+        "pip",
+        "bo"
+      ],
+      "pause": 1.2,
+      "speaker": "bo",
+      "mood": "sleepy"
+    },
+    {
+      "text": "Fizz tiptoed up. Six little stars, whispered Fizz. He did not zoom at all.",
+      "scene": "star_hill",
+      "chars": [
+        "wiggle",
+        "luna",
+        "pip",
+        "bo",
+        "fizz"
+      ],
+      "pause": 1.2,
+      "speaker": "fizz",
+      "mood": "sleepy"
+    },
+    {
+      "text": "Now let us take a big, slow breath. In, and out. In, and out.",
+      "scene": "star_hill",
+      "chars": [
+        "wiggle",
+        "luna",
+        "pip",
+        "bo",
+        "fizz"
+      ],
+      "pause": 1.6,
+      "speaker": "wiggle",
+      "mood": "sleepy"
+    },
+    {
+      "text": "Luna's eyes felt heavy. Pip's eyes felt heavy. Bo's eyes felt heavy.",
+      "scene": "star_hill",
+      "chars": [
+        "wiggle",
+        "luna",
+        "pip",
+        "bo",
+        "fizz"
+      ],
+      "pause": 1.4,
+      "speaker": "wiggle",
+      "mood": "sleepy"
+    },
+    {
+      "text": "Soon, everyone was fast asleep, under the twinkling stars.",
+      "scene": "star_hill",
+      "chars": [
+        "wiggle",
+        "luna",
+        "pip",
+        "bo",
+        "fizz"
+      ],
+      "pause": 1.6,
+      "speaker": "wiggle",
+      "mood": "sleepy"
+    },
+    {
+      "text": "Goodnight, Luna. Goodnight, Giggle Grove. Sweet dreams.",
+      "scene": "star_hill",
+      "chars": [
+        "wiggle",
+        "luna",
+        "pip",
+        "bo",
+        "fizz"
+      ],
+      "pause": 1.6,
+      "speaker": "wiggle",
+      "mood": "sleepy"
+    }
+  ]
+}

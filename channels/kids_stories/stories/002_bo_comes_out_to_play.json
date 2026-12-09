@@ -1,0 +1,169 @@
+{
+  "id": "tw002_bo_comes_out",
+  "status": "pink",
+  "seed": 22,
+  "lesson": "It is okay to feel shy; kind friends help you feel brave.",
+  "note": "Week 1, story 2. Voice licence not yet verified; or record your own narration. Mark as made for kids on upload.",
+  "title": "Bo Comes Out To Play | Shy Bear Story for Toddlers | Tiny Wiggle Tales",
+  "description": "Bo the bear cub feels shy and stays inside his cosy den. Tiny Wiggle and friends find a gentle way to help. A story for toddlers about feeling shy. Wiggle wiggle, giggle giggle!",
+  "tags": [
+    "tiny wiggle tales",
+    "kids stories",
+    "toddler stories",
+    "bedtime stories for kids",
+    "animal stories for kids",
+    "learning for toddlers"
+  ],
+  "lines": [
+    {
+      "text": "It was a sunny day in Giggle Grove. Everyone was playing in the meadow.",
+      "scene": "meadow",
+      "chars": [
+        "pip",
+        "luna",
+        "fizz"
+      ],
+      "pause": 0.9
+    },
+    {
+      "text": "But Bo the bear cub was not there. He was inside his cosy den.",
+      "scene": "den",
+      "chars": [
+        "bo"
+      ],
+      "pause": 1.0,
+      "speaker": "bo"
+    },
+    {
+      "text": "Bo wanted to play. But his tummy felt wobbly. He felt shy.",
+      "scene": "den",
+      "chars": [
+        "bo"
+      ],
+      "pause": 0.9,
+      "speaker": "bo",
+      "mood": "sleepy"
+    },
+    {
+      "text": "Tiny Wiggle wiggled up to the round door. Knock, knock, knock!",
+      "scene": "den",
+      "chars": [
+        "wiggle",
+        "bo"
+      ],
+      "pause": 0.9,
+      "speaker": "wiggle"
+    },
+    {
+      "text": "Hello, Bo! Do you want to come out and play?",
+      "scene": "den",
+      "chars": [
+        "wiggle",
+        "bo"
+      ],
+      "pause": 0.9,
+      "speaker": "wiggle"
+    },
+    {
+      "text": "I feel shy, said Bo. That is okay, said Tiny Wiggle. I can wiggle with you.",
+      "scene": "den",
+      "chars": [
+        "wiggle",
+        "bo"
+      ],
+      "pause": 0.9,
+      "speaker": "bo"
+    },
+    {
+      "text": "So Tiny Wiggle wiggled. Wiggle, wiggle, wiggle! Bo smiled a little smile.",
+      "scene": "den",
+      "chars": [
+        "wiggle",
+        "bo"
+      ],
+      "pause": 0.9,
+      "speaker": "wiggle"
+    },
+    {
+      "text": "Then Bo took one tiny step outside. One step!",
+      "scene": "den",
+      "chars": [
+        "wiggle",
+        "bo"
+      ],
+      "pause": 0.9,
+      "speaker": "bo"
+    },
+    {
+      "text": "Pip waved. Hello, Bo! Bo took two steps. Two steps!",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "bo",
+        "pip"
+      ],
+      "pause": 0.9,
+      "speaker": "pip"
+    },
+    {
+      "text": "Luna hopped over. Hello, Bo! Bo took three steps. Three steps!",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "bo",
+        "luna"
+      ],
+      "pause": 0.9,
+      "speaker": "luna"
+    },
+    {
+      "text": "Fizz zoomed up, and slowed down just for Bo. Hello, Bo! Four steps!",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "bo",
+        "fizz"
+      ],
+      "pause": 0.9,
+      "speaker": "fizz"
+    },
+    {
+      "text": "Bo was in the sunny meadow with all his friends.",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "bo",
+        "pip",
+        "luna",
+        "fizz"
+      ],
+      "pause": 0.9
+    },
+    {
+      "text": "His tummy did not feel wobbly anymore. Bo felt brave!",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "bo",
+        "pip",
+        "luna",
+        "fizz"
+      ],
+      "pause": 0.9,
+      "speaker": "bo"
+    },
+    {
+      "text": "It is okay to feel shy. Friends are kind, and they help us feel brave.",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "bo",
+        "pip",
+        "luna",
+        "fizz"
+      ],
+      "pause": 0.9,
+      "speaker": "wiggle"
+    }
+  ]
+}

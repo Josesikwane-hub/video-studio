@@ -73,7 +73,7 @@ def draw_character(name, size=600, mood="happy", t=0.0):
     im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     bob = math.sin(t * 3) * 7 * k
-    blink = (t % 3.2) < 0.14
+    blink = (t % math.pi) < 0.2          # loops cleanly over t in [0, 2*pi)
     cx, cy = S / 2, S * 0.56 + bob
     ground = S * 0.90
 

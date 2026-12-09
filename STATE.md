@@ -54,3 +54,11 @@ Rotation rule: each week every monster appears once; never the same monster in t
 - Owner is on a phone: consider making the workflow publish each MP4 as a direct download (GitHub Release) instead of a zip.
 - Catchphrase approved by owner: 'Wiggle wiggle, giggle giggle!'. Owner approved the v2 characters. Voice still undecided: licences of Piper voices are mixed and must be checked per voice (see chat); options = verified Piper voice, owner/family recording, or paid TTS with explicit commercial terms. The same check applies to the Glitch_Scenes voice (en_GB-alan).
 - Place chosen: Giggle Grove. Backgrounds in kids/backgrounds.py: meadow, leaf_home, pond, den, star_hill, path (1920x1080, animated clouds/sparkles/ripples/stars). Owner not yet shown a finished video. NEXT: kids renderer (kids/render_kids.py), cheerful music, week-1 stories, workflow update (voice + direct MP4 downloads via GitHub Release).
+
+
+## Tiny Wiggle Tales pipeline (built)
+- Renderer: kids/render_kids.py (1920x1080), music: kids/music_kids.py, config: kids_config.json.
+- 4 week-one stories in channels/kids_stories/stories/ (001 Says Hello, 002 Bo Comes Out, 003 Fizz Slows Down, 004 Luna's Sleepy Stars, calm music).
+- Test render with fake voice passed (story 1 = 101 s, audio matches video). Frames checked: pond, characters, subtitles OK.
+- Workflow input `story`: all | glitch | kids | path. Results are published as a GitHub Release (tap each .mp4 to download on a phone).
+- OPEN: kids voice is a placeholder (hfc_female); licence NOT verified. Either user picks/records voice. Glitch Alan licence also unverified.

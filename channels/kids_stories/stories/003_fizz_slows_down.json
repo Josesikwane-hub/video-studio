@@ -1,0 +1,158 @@
+{
+  "id": "tw003_fizz_slows_down",
+  "status": "pink",
+  "seed": 33,
+  "lesson": "Slow down and look around; going slowly can be fun.",
+  "note": "Week 1, story 3. Voice licence not yet verified; or record your own narration. Mark as made for kids on upload.",
+  "title": "Fizz Slows Down | Fox Story for Toddlers | Tiny Wiggle Tales",
+  "description": "Fizz the fox always rushes. Zoom, zoom, zoom! Until Tiny Wiggle shows Fizz how much fun going slowly can be. A gentle story for toddlers about slowing down. Wiggle wiggle, giggle giggle!",
+  "tags": [
+    "tiny wiggle tales",
+    "kids stories",
+    "toddler stories",
+    "bedtime stories for kids",
+    "animal stories for kids",
+    "learning for toddlers"
+  ],
+  "lines": [
+    {
+      "text": "Fizz the fox loved to go fast. Zoom, zoom, zoom!",
+      "scene": "path",
+      "chars": [
+        "fizz"
+      ],
+      "pause": 0.9,
+      "speaker": "fizz"
+    },
+    {
+      "text": "Zoom! Past the flowers. Zoom! Past the trees. Zoom, zoom, zoom!",
+      "scene": "path",
+      "chars": [
+        "fizz"
+      ],
+      "pause": 0.9,
+      "speaker": "fizz"
+    },
+    {
+      "text": "Tiny Wiggle was wiggling along the path. Slow, slow, slow.",
+      "scene": "path",
+      "chars": [
+        "wiggle",
+        "fizz"
+      ],
+      "pause": 0.9,
+      "speaker": "wiggle"
+    },
+    {
+      "text": "Hello, Fizz! Can you see the pretty flowers? I am too busy zooming, said Fizz.",
+      "scene": "path",
+      "chars": [
+        "wiggle",
+        "fizz"
+      ],
+      "pause": 0.9,
+      "speaker": "fizz"
+    },
+    {
+      "text": "Zoom! Fizz zoomed to the pond. Bump! He did not see the puddle. Splash!",
+      "scene": "pond",
+      "chars": [
+        "fizz",
+        "pip"
+      ],
+      "pause": 0.9,
+      "speaker": "pip",
+      "mood": "surprised"
+    },
+    {
+      "text": "Oh no! Fizz was all wet and muddy. His tail went drip, drip, drip.",
+      "scene": "pond",
+      "chars": [
+        "fizz",
+        "pip"
+      ],
+      "pause": 0.9,
+      "speaker": "fizz",
+      "mood": "sleepy"
+    },
+    {
+      "text": "Tiny Wiggle wiggled over. Do not worry, Fizz. Let us go slowly together.",
+      "scene": "pond",
+      "chars": [
+        "wiggle",
+        "fizz",
+        "pip"
+      ],
+      "pause": 0.9,
+      "speaker": "wiggle"
+    },
+    {
+      "text": "Step, step, step. Look! A little red mushroom!",
+      "scene": "path",
+      "chars": [
+        "wiggle",
+        "fizz"
+      ],
+      "pause": 0.9,
+      "speaker": "fizz"
+    },
+    {
+      "text": "Step, step, step. Look! A big yellow butterfly!",
+      "scene": "path",
+      "chars": [
+        "wiggle",
+        "fizz"
+      ],
+      "pause": 0.9,
+      "speaker": "fizz"
+    },
+    {
+      "text": "Step, step, step. Look! Four friends waiting in the meadow!",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "fizz",
+        "pip",
+        "bo"
+      ],
+      "pause": 0.9,
+      "speaker": "wiggle"
+    },
+    {
+      "text": "Fizz giggled. Going slowly is fun! I can see so many things.",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "fizz",
+        "pip",
+        "bo"
+      ],
+      "pause": 0.9,
+      "speaker": "fizz"
+    },
+    {
+      "text": "Now Fizz zooms and slows down. Zoom, zoom, slow. Zoom, zoom, slow.",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "fizz",
+        "pip",
+        "bo"
+      ],
+      "pause": 0.9,
+      "speaker": "fizz"
+    },
+    {
+      "text": "When we slow down, we can see all the wonderful things around us.",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "fizz",
+        "pip",
+        "bo"
+      ],
+      "pause": 0.9,
+      "speaker": "wiggle"
+    }
+  ]
+}
