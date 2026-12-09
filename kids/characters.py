@@ -47,12 +47,12 @@ def _mouth(d, cx, cy, w, mood, k):
 def draw_character(name, size=600, mood="happy", t=0.0):
     c = CAST[name]
     S = size * SS
-    k = S / 600.0
+    k = S / 800.0                                  # roomy canvas so ears, tuft and tail never clip
     im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     bob = math.sin(t * 3) * 6 * k
     blink = (t % 3.2) < 0.14
-    cx, cy = S / 2, S * 0.56 + bob
+    cx, cy = S / 2, S * 0.62 + bob
     body = c["body"]
     shade = tuple(int(v * 0.82) for v in body)
     light = tuple(min(255, int(v + (255 - v) * 0.55)) for v in body)
@@ -138,8 +138,4 @@ def draw_character(name, size=600, mood="happy", t=0.0):
         _mouth(d, cx, cy - 68 * k, 54 * k, mood, k)
         for s in (-1, 1):
             _e(d, cx + s * 120 * k, cy - 100 * k, 24 * k, 14 * k, cheek)
-    inner = int(size * 0.80)                      # shrink a little so ears, tuft and tail never clip
-    small = im.resize((inner, inner), Image.LANCZOS)
-    out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    out.paste(small, ((size - inner) // 2 + (int(size * 0.03) if name == "fizz" else 0), int(size * 0.17)), small)
-    return out
+    return im.resize((size, size), Image.LANCZOS)
