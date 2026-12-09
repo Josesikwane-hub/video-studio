@@ -28,7 +28,7 @@ def _e(d, cx, cy, rx, ry, fill, outline=None, w=0):
 def _eyes(d, cx, cy, spread, r, mood, blink, k, t=0.0):
     for s in (-1, 1):
         ex = cx + s * spread
-        if blink or mood == "sleepy":
+        if blink or mood in ("sleepy", "yawn"):
             d.arc((ex - r, cy - r * 0.5, ex + r, cy + r), 200, 340, fill=DARK, width=int(7 * k))
         else:
             rr = r * (1.12 if mood == "surprised" else 1.0)
@@ -39,7 +39,10 @@ def _eyes(d, cx, cy, spread, r, mood, blink, k, t=0.0):
 
 
 def _mouth(d, cx, cy, w, mood, k):
-    if mood == "surprised":
+    if mood == "yawn":
+        _e(d, cx, cy + w * 0.25, w * 0.34, w * 0.46, (150, 50, 70))
+        _e(d, cx, cy + w * 0.5, w * 0.2, w * 0.18, (255, 140, 160))
+    elif mood == "surprised":
         _e(d, cx, cy + w * 0.2, w * 0.26, w * 0.34, (150, 50, 70))
     elif mood == "sleepy":
         d.arc((cx - w * 0.3, cy - w * 0.15, cx + w * 0.3, cy + w * 0.3), 20, 160, fill=DARK, width=int(5 * k))

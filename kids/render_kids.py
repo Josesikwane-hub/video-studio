@@ -118,6 +118,8 @@ def norm_chars(spec, mood):
     for it, x in zip(items, xs):
         it.setdefault("mood", mood)
         it.setdefault("x", x)
+        it.setdefault("act", None)
+        it.setdefault("dir", "right")
     return items
 
 
@@ -144,11 +146,20 @@ def build_lines(story):
             out.append(l)
     lines = out
     everyone = (["wiggle"] + [i for i in ids if i != "wiggle"])[:5]
+    night = story.get("night")
+    if night:                                                           # bedtime: stays dark and soft from first to last frame
+        if not story.get("no_intro"):
+            lines.insert(0, {"text": "Welcome to Giggle Grove.", "scene": "star_hill", "chars": [{"id": "wiggle", "act": "breathe", "mood": "sleepy"}], "voice": "narrator", "pause": 0.3, "intro": True, "style": "soft"})
+            lines.insert(1, {"text": "Wiggle wiggle, giggle giggle.", "scene": "star_hill", "chars": [{"id": "wiggle", "act": "breathe", "mood": "sleepy"}], "voice": "wiggle", "pause": 1.0, "intro": True, "style": "soft"})
+        sleepers = [{"id": i, "act": "sleep", "mood": "sleepy"} for i in everyone]
+        lines.append({"text": "Sleep tight, little one.", "scene": "star_hill", "chars": sleepers, "voice": "narrator", "pause": 0.4, "style": "soft"})
+        lines.append({"text": "Wiggle wiggle, giggle giggle.", "scene": "star_hill", "chars": sleepers, "voice": "wiggle", "pause": 2.5, "style": "soft"})
+        return lines
     if not story.get("no_intro"):
-        lines.insert(0, {"text": "Welcome to Giggle Grove!", "scene": "meadow", "chars": ["wiggle"], "voice": "narrator", "pause": 0.2, "intro": True, "style": "welcome"})
-        lines.insert(1, {"text": CATCH, "scene": "meadow", "chars": ["wiggle"], "voice": "wiggle", "pause": 0.8, "intro": True, "style": "excited"})
-    lines.append({"text": "Bye bye! See you soon in Giggle Grove!", "scene": "meadow", "chars": everyone, "voice": "narrator", "pause": 0.2, "style": "welcome"})
-    lines.append({"text": CATCH, "scene": "meadow", "chars": everyone, "voice": "wiggle", "pause": 1.0, "style": "excited"})
+        lines.insert(0, {"text": "Welcome to Giggle Grove!", "scene": "meadow", "chars": [{"id": "wiggle", "act": "wiggle"}], "voice": "narrator", "pause": 0.2, "intro": True, "style": "welcome"})
+        lines.insert(1, {"text": CATCH, "scene": "meadow", "chars": [{"id": "wiggle", "act": "jump"}], "voice": "wiggle", "pause": 0.8, "intro": True, "style": "excited"})
+    lines.append({"text": "Bye bye! See you soon in Giggle Grove!", "scene": "meadow", "chars": [{"id": i, "act": "wave"} for i in everyone], "voice": "narrator", "pause": 0.2, "style": "welcome"})
+    lines.append({"text": CATCH, "scene": "meadow", "chars": [{"id": i, "act": "jump"} for i in everyone], "voice": "wiggle", "pause": 1.0, "style": "excited"})
     return lines
 
 
@@ -205,6 +216,87 @@ def numeral(frame, num, age):
     frame.alpha_composite(lay, (W // 2 - size // 2, 250 - size // 2 + 190 + int(math.sin(age * 6) * 6 if age > 0.4 else 0)))
 
 
+HAND = {"pip": (255, 215, 60), "bo": (222, 160, 100), "luna": (205, 175, 250), "fizz": (255, 150, 60)}
+ZFONT = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 90)
+
+
+def ease(u):
+    u = min(1.0, max(0.0, u))
+    return 1 - (1 - u) ** 3
+
+
+def act_state(act, a, dur, direction):
+    """-> dict(dx fraction of screen width, dy px, sx, sy, rot deg, mood, streaks, hand, zzz, entrance)"""
+    r = dict(dx=0.0, dy=0.0, sx=1.0, sy=1.0, rot=0.0, mood=None, streaks=False, hand=False, zzz=False, entrance=False)
+    sg = 1 if direction == "right" else -1
+    u = a / max(dur, 0.5)
+    if act == "wave":
+        r.update(rot=math.sin(a * 9) * 4, hand=True, dy=-abs(math.sin(a * 4.5)) * 10)
+    elif act == "wiggle":
+        r.update(sx=1 + 0.07 * math.sin(a * 14), rot=math.sin(a * 14) * 7)
+    elif act == "jump":
+        h = abs(math.sin(a * 7)); r.update(dy=-h * 85, sy=1 + 0.10 * h - 0.10 * (1 - h) ** 6, sx=1 - 0.05 * h)
+    elif act == "hop":
+        h = abs(math.sin(a * 6)); r.update(dy=-h * 55, dx=sg * 0.03 * min(1, u), sy=1 + 0.06 * h)
+    elif act == "hopin":
+        mv = ease(a / 1.1); h = abs(math.sin(a * 7)) if mv < 0.999 else 0
+        r.update(dx=-sg * 0.45 * (1 - mv), dy=-h * 55, entrance=True)
+    elif act == "walk":
+        mv = ease(a / 1.4); r.update(dx=-sg * 0.30 * (1 - mv), dy=-abs(math.sin(a * 6)) * 12 * (1 if mv < 0.99 else 0), entrance=True)
+    elif act == "zoom":
+        mv = ease(a / 0.9)
+        r.update(dx=-sg * 0.65 * (1 - mv), dy=-abs(math.sin(a * 14)) * 25 * (1 if mv < 0.97 else 0), rot=-sg * 9 * (1 - mv), streaks=mv < 0.97, entrance=True)
+    elif act == "knock":
+        r.update(dx=sg * 0.012 * abs(math.sin(a * 8)), rot=-sg * 4 * abs(math.sin(a * 8)))
+    elif act == "yawn":
+        k = math.sin(math.pi * min(1.0, a / 2.2)); r.update(mood="yawn", sy=1 + 0.08 * k, sx=1 - 0.03 * k)
+    elif act == "tiptoe":
+        r.update(dy=-abs(math.sin(a * 3.5)) * 12, rot=math.sin(a * 3.5) * 3)
+    elif act == "breathe":
+        k = math.sin(a * 1.85); r.update(sx=1 + 0.04 * k, sy=1 + 0.05 * k)
+    elif act == "sleep":
+        k = math.sin(a * 1.4); r.update(mood="sleepy", sx=1 + 0.02 * k, sy=1 + 0.03 * k, zzz=True)
+    elif act == "shake":
+        r.update(dx=math.sin(a * 32) * 0.006, rot=math.sin(a * 32) * 3)
+    return r
+
+
+def draw_extras(frame, st, gx, gy, w, a, sprite_img, cid):
+    d_over = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(d_over)
+    bb = sprite_img.getbbox() or (0, 0, w, w)
+    bw, bh = (bb[2] - bb[0]) * w / sprite_img.width, (bb[3] - bb[1]) * w / sprite_img.height
+    left, top = gx - w / 2 + bb[0] * w / sprite_img.width, gy - 0.9 * w + bb[1] * w / sprite_img.height
+    if st["streaks"]:
+        for i in range(4):
+            y = top + bh * (0.35 + i * 0.14)
+            d.rounded_rectangle((left - 40 - i * 25 - 120, y, left - 40 - i * 25, y + 12), radius=6, fill=(255, 255, 255, 170))
+    if st["hand"]:
+        col = HAND.get(cid)
+        if col:
+            sx_, sy_ = left + bw * 0.86, top + bh * 0.66                       # shoulder
+            ang = math.radians(-62 + math.sin(a * 9) * 28)                      # swings up-and-out
+            L_ = bw * 0.40
+            ex, ey = sx_ + math.cos(ang) * L_, sy_ + math.sin(ang) * L_
+            dark = tuple(int(c * 0.70) for c in col) + (255,)
+            wd = max(12, int(bw * 0.20))
+            d.line([(sx_, sy_), (ex, ey)], fill=dark, width=wd + 10)
+            d.ellipse((ex - wd * 0.9 - 5, ey - wd * 0.9 - 5, ex + wd * 0.9 + 5, ey + wd * 0.9 + 5), fill=dark)
+            d.line([(sx_, sy_), (ex, ey)], fill=col + (255,), width=wd)
+            d.ellipse((ex - wd * 0.9, ey - wd * 0.9, ex + wd * 0.9, ey + wd * 0.9), fill=col + (255,))
+            d.ellipse((ex - wd * 0.5, ey - wd * 0.6, ex - wd * 0.05, ey - wd * 0.15), fill=(255, 255, 255, 120))
+    if st["zzz"]:
+        for i in range(3):
+            ph = ((a * 0.45) + i / 3.0) % 1.0
+            alpha = int(255 * math.sin(math.pi * ph))
+            sz = 0.6 + 0.5 * ph
+            zt = Image.new("RGBA", (120, 120), (0, 0, 0, 0))
+            ImageDraw.Draw(zt).text((10, 0), "Z", font=ZFONT, fill=(255, 255, 255, alpha), stroke_width=4, stroke_fill=(90, 90, 180, alpha))
+            zt = zt.resize((int(120 * sz), int(120 * sz)))
+            d_over.alpha_composite(zt, (int(left + bw * 0.78 + ph * 70), int(top - 10 - ph * 120)))
+    frame.alpha_composite(d_over)
+
+
 def logo(frame, t):
     d = ImageDraw.Draw(frame)
     cols = [(255, 90, 140), (255, 160, 50), (255, 220, 60), (110, 215, 120), (90, 180, 255), (170, 130, 255)]
@@ -231,17 +323,34 @@ def frame_at(t, segs, speech_end):
     n = len(seg["chars"])
     base = 1.0 if n <= 3 else 0.82 if n == 4 else 0.72
     for c in seg["chars"]:
-        sp = sprite(c["id"], c["mood"], t)
-        sc = base * (pop(age) if c["id"] not in prev_ids and age >= 0 else 1 + 0.012 * math.sin(t * 3))
+        act = c.get("act")
+        if act == "wave" and c["id"] == "wiggle":
+            act = "wiggle"                                                  # a caterpillar waves by wiggling
+        st = act_state(act, age, seg["speak_end"] - seg["start"], c.get("dir", "right")) if act else None
+        mood = (st["mood"] if st and st["mood"] else c["mood"])
+        sp = sprite(c["id"], mood, t)
+        if st and st["entrance"]:
+            sc = base
+        else:
+            sc = base * (pop(age) if c["id"] not in prev_ids and age >= 0 else 1 + 0.012 * math.sin(t * 3))
         dy = 0.0
-        if seg["speaker"] == c["id"] and seg["start"] <= t < seg["speak_end"]:
+        if seg["speaker"] == c["id"] and seg["start"] <= t < seg["speak_end"] and not act:
             dy = -abs(math.sin(t * 8)) * 18
-        if c["id"] == "wiggle" and seg["speaker"] != "wiggle":
-            sc *= 1.0
         w = max(2, int(SIZE * sc))
         img = sp.resize((w, w), Image.LANCZOS) if abs(sc - 1) > 0.004 else sp
-        gx, gy = c["x"] * W, 1040 + dy                                   # ground line
-        frame.alpha_composite(img, (int(gx - w / 2), int(gy - 0.9 * w)))
+        gx, gy = c["x"] * W, 1040 + dy
+        if st:
+            gx += st["dx"] * W
+            gy += st["dy"] * sc
+            if abs(st["rot"]) > 0.05:
+                img = img.rotate(st["rot"], resample=Image.BICUBIC, center=(w / 2, w * 0.9))
+            nw, nh = max(2, int(w * st["sx"])), max(2, int(w * st["sy"]))
+            if (nw, nh) != (w, w):
+                img = img.resize((nw, nh), Image.LANCZOS)
+            frame.alpha_composite(img, (int(gx - nw / 2), int(gy - 0.9 * nh)))
+            draw_extras(frame, st, gx, gy, w, age, sp, c["id"])
+        else:
+            frame.alpha_composite(img, (int(gx - w / 2), int(gy - 0.9 * w)))
     if seg["intro"]:
         logo(frame, t)
     shown = None
@@ -261,7 +370,10 @@ def build_audio(sid, wavs, segs, total, silent, seed, calm):
     inputs, filters, labels = [], [], []
     k = 0
     if not silent:
-        for i, (seg, (wav, rec)) in enumerate(zip(segs, wavs)):
+        for i, (seg, wr) in enumerate(zip(segs, wavs)):
+            if wr is None:
+                continue
+            wav, rec = wr
             st = CONFIG.get("styles", {}).get(seg.get("style") or "", {})
             vc = CONFIG["voices"].get(seg.get("voice", "narrator"), {})
             P = vc.get("pitch", 1.0) * st.get("pitch", 1.0)
@@ -298,8 +410,10 @@ def render(story_path, silent=False, fake=False):
     wavs, durs = [], []
     for i, ln in enumerate(lines):
         rec = os.path.join(rec_dir, f"{i:02d}.wav")
-        if silent:
-            durs.append(max(1.8, len(parse_marks(ln["text"])[0].split()) / 2.4 + 0.3))
+        if ln.get("silent"):                                              # a quiet beat: "your turn, say it!"
+            durs.append(ln["wait"]); wavs.append(None)
+        elif silent:
+            durs.append(ln["wait"] if ln.get("silent") else max(1.8, len(parse_marks(ln["text"])[0].split()) / 2.4 + 0.3))
         elif os.path.exists(rec):                                         # owner-recorded narration wins
             durs.append(wav_duration(rec)); wavs.append((rec, True))
         else:

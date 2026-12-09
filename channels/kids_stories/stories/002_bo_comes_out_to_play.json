@@ -20,9 +20,18 @@
       "text": "It was a sunny day in Giggle Grove. Everyone was playing in the meadow.",
       "scene": "meadow",
       "chars": [
-        "pip",
-        "luna",
-        "fizz"
+        {
+          "id": "pip",
+          "act": "hop"
+        },
+        {
+          "id": "luna",
+          "act": "hop"
+        },
+        {
+          "id": "fizz",
+          "act": "jump"
+        }
       ],
       "pause": 0.7
     },
@@ -33,7 +42,10 @@
       "chars": [
         "pip",
         "luna",
-        "fizz"
+        {
+          "id": "fizz",
+          "act": "jump"
+        }
       ],
       "pause": 0.7
     },
@@ -42,28 +54,42 @@
       "text": "Bo was inside his cosy den. He wanted to play, but his tummy felt wobbly.",
       "scene": "den",
       "chars": [
-        "bo"
+        {
+          "id": "bo",
+          "act": "breathe",
+          "mood": "sleepy",
+          "x": 0.62
+        }
       ],
-      "pause": 0.7,
-      "mood": "sleepy"
+      "pause": 0.7
     },
     {
       "voice": "bo",
       "text": "I feel shy.",
       "scene": "den",
       "chars": [
-        "bo"
+        {
+          "id": "bo",
+          "act": "breathe",
+          "mood": "sleepy",
+          "x": 0.62
+        }
       ],
-      "pause": 0.7,
-      "mood": "sleepy"
+      "pause": 0.7
     },
     {
       "voice": "narrator",
       "text": "Tiny Wiggle wiggled up to the round door. Knock, knock, knock!",
       "scene": "den",
       "chars": [
-        "wiggle",
-        "bo"
+        {
+          "id": "wiggle",
+          "act": "walk"
+        },
+        {
+          "id": "bo",
+          "x": 0.62
+        }
       ],
       "pause": 0.7
     },
@@ -72,8 +98,14 @@
       "text": "Hello, Bo! Do you want to come out and play?",
       "scene": "den",
       "chars": [
-        "wiggle",
-        "bo"
+        {
+          "id": "wiggle",
+          "act": "wiggle"
+        },
+        {
+          "id": "bo",
+          "x": 0.62
+        }
       ],
       "pause": 0.7
     },
@@ -83,18 +115,28 @@
       "scene": "den",
       "chars": [
         "wiggle",
-        "bo"
+        {
+          "id": "bo",
+          "act": "breathe",
+          "mood": "sleepy",
+          "x": 0.62
+        }
       ],
-      "pause": 0.7,
-      "mood": "sleepy"
+      "pause": 0.7
     },
     {
       "voice": "wiggle",
       "text": "That is okay, Bo. I will wiggle with you!",
       "scene": "den",
       "chars": [
-        "wiggle",
-        "bo"
+        {
+          "id": "wiggle",
+          "act": "wiggle"
+        },
+        {
+          "id": "bo",
+          "x": 0.62
+        }
       ],
       "pause": 0.7
     },
@@ -104,7 +146,11 @@
       "scene": "den",
       "chars": [
         "wiggle",
-        "bo"
+        {
+          "id": "bo",
+          "act": "hop",
+          "x": 0.55
+        }
       ],
       "pause": 0.7
     },
@@ -114,8 +160,15 @@
       "scene": "meadow",
       "chars": [
         "wiggle",
-        "bo",
-        "pip"
+        {
+          "id": "bo",
+          "x": 0.5
+        },
+        {
+          "id": "pip",
+          "act": "wave",
+          "x": 0.82
+        }
       ],
       "pause": 0.7
     },
@@ -125,7 +178,11 @@
       "scene": "meadow",
       "chars": [
         "wiggle",
-        "bo",
+        {
+          "id": "bo",
+          "act": "hop",
+          "x": 0.55
+        },
         "pip"
       ],
       "pause": 0.7
@@ -136,8 +193,15 @@
       "scene": "meadow",
       "chars": [
         "wiggle",
-        "bo",
-        "luna"
+        {
+          "id": "bo",
+          "x": 0.55
+        },
+        {
+          "id": "luna",
+          "act": "wave",
+          "x": 0.82
+        }
       ],
       "pause": 0.7
     },
@@ -147,7 +211,11 @@
       "scene": "meadow",
       "chars": [
         "wiggle",
-        "bo",
+        {
+          "id": "bo",
+          "act": "hop",
+          "x": 0.6
+        },
         "luna"
       ],
       "pause": 0.7
@@ -158,8 +226,16 @@
       "scene": "meadow",
       "chars": [
         "wiggle",
-        "bo",
-        "fizz"
+        {
+          "id": "bo",
+          "x": 0.6
+        },
+        {
+          "id": "fizz",
+          "act": "walk",
+          "x": 0.84,
+          "dir": "left"
+        }
       ],
       "pause": 0.7
     },
@@ -169,7 +245,11 @@
       "scene": "meadow",
       "chars": [
         "wiggle",
-        "bo",
+        {
+          "id": "bo",
+          "act": "jump",
+          "x": 0.66
+        },
         "fizz"
       ],
       "pause": 0.7
@@ -179,11 +259,26 @@
       "text": "Bo was in the sunny meadow with all his friends. His tummy did not feel wobbly anymore.",
       "scene": "meadow",
       "chars": [
-        "wiggle",
-        "bo",
-        "pip",
-        "luna",
-        "fizz"
+        {
+          "id": "wiggle",
+          "act": "hop"
+        },
+        {
+          "id": "pip",
+          "act": "hop"
+        },
+        {
+          "id": "bo",
+          "act": "hop"
+        },
+        {
+          "id": "luna",
+          "act": "hop"
+        },
+        {
+          "id": "fizz",
+          "act": "hop"
+        }
       ],
       "pause": 0.7
     },
@@ -193,8 +288,11 @@
       "scene": "meadow",
       "chars": [
         "wiggle",
-        "bo",
         "pip",
+        {
+          "id": "bo",
+          "act": "jump"
+        },
         "luna",
         "fizz"
       ],
@@ -205,9 +303,12 @@
       "text": "It is okay to feel shy. Friends help us feel brave.",
       "scene": "meadow",
       "chars": [
-        "wiggle",
-        "bo",
+        {
+          "id": "wiggle",
+          "act": "wiggle"
+        },
         "pip",
+        "bo",
         "luna",
         "fizz"
       ],

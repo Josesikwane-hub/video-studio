@@ -20,7 +20,10 @@
       "text": "Tiny Wiggle woke up on his big green leaf.",
       "scene": "leaf_home",
       "chars": [
-        "wiggle"
+        {
+          "id": "wiggle",
+          "act": "breathe"
+        }
       ],
       "pause": 0.7
     },
@@ -29,7 +32,10 @@
       "text": "Good morning, Giggle Grove! Time to wiggle!",
       "scene": "leaf_home",
       "chars": [
-        "wiggle"
+        {
+          "id": "wiggle",
+          "act": "wiggle"
+        }
       ],
       "pause": 0.7
     },
@@ -38,7 +44,13 @@
       "text": "Wiggle, wiggle, wiggle! Down to the pond he went.",
       "scene": "pond",
       "chars": [
-        "wiggle"
+        {
+          "id": "wiggle",
+          "act": "walk"
+        },
+        {
+          "id": "pip"
+        }
       ],
       "pause": 0.7
     },
@@ -48,7 +60,10 @@
       "scene": "pond",
       "chars": [
         "wiggle",
-        "pip"
+        {
+          "id": "pip",
+          "act": "hop"
+        }
       ],
       "pause": 0.7
     },
@@ -57,7 +72,10 @@
       "text": "Hello, Pip! It is me, Tiny Wiggle!",
       "scene": "pond",
       "chars": [
-        "wiggle",
+        {
+          "id": "wiggle",
+          "act": "wiggle"
+        },
         "pip"
       ],
       "pause": 0.7
@@ -68,7 +86,10 @@
       "scene": "pond",
       "chars": [
         "wiggle",
-        "pip"
+        {
+          "id": "pip",
+          "act": "wave"
+        }
       ],
       "pause": 0.7
     },
@@ -77,7 +98,10 @@
       "text": "Hooray! I have [1]one friend! One!",
       "scene": "pond",
       "chars": [
-        "wiggle",
+        {
+          "id": "wiggle",
+          "act": "jump"
+        },
         "pip"
       ],
       "pause": 0.7
@@ -87,7 +111,10 @@
       "text": "Next, Tiny Wiggle went to a cosy den. Knock, knock, knock!",
       "scene": "den",
       "chars": [
-        "wiggle",
+        {
+          "id": "wiggle",
+          "act": "knock"
+        },
         "bo"
       ],
       "pause": 0.7
@@ -98,7 +125,10 @@
       "scene": "den",
       "chars": [
         "wiggle",
-        "bo"
+        {
+          "id": "bo",
+          "act": "wave"
+        }
       ],
       "pause": 0.7
     },
@@ -107,7 +137,10 @@
       "text": "Hello, Bo! Now I have [2]two friends! Two!",
       "scene": "den",
       "chars": [
-        "wiggle",
+        {
+          "id": "wiggle",
+          "act": "jump"
+        },
         "bo"
       ],
       "pause": 0.7
@@ -118,7 +151,10 @@
       "scene": "meadow",
       "chars": [
         "wiggle",
-        "luna"
+        {
+          "id": "luna",
+          "act": "hopin"
+        }
       ],
       "pause": 0.7
     },
@@ -128,7 +164,10 @@
       "scene": "meadow",
       "chars": [
         "wiggle",
-        "luna"
+        {
+          "id": "luna",
+          "act": "wave"
+        }
       ],
       "pause": 0.7
     },
@@ -137,7 +176,10 @@
       "text": "Hello, Luna! Now I have [3]three friends! Three!",
       "scene": "meadow",
       "chars": [
-        "wiggle",
+        {
+          "id": "wiggle",
+          "act": "jump"
+        },
         "luna"
       ],
       "pause": 0.7
@@ -148,7 +190,11 @@
       "scene": "path",
       "chars": [
         "wiggle",
-        "fizz"
+        {
+          "id": "fizz",
+          "act": "zoom",
+          "dir": "left"
+        }
       ],
       "pause": 0.7
     },
@@ -158,7 +204,10 @@
       "scene": "path",
       "chars": [
         "wiggle",
-        "fizz"
+        {
+          "id": "fizz",
+          "act": "wave"
+        }
       ],
       "pause": 0.7
     },
@@ -167,7 +216,10 @@
       "text": "Hello, Fizz! Now I have [4]four friends! Four!",
       "scene": "path",
       "chars": [
-        "wiggle",
+        {
+          "id": "wiggle",
+          "act": "jump"
+        },
         "fizz"
       ],
       "pause": 0.7
@@ -177,11 +229,26 @@
       "text": "All five friends played together in the sunny meadow.",
       "scene": "meadow",
       "chars": [
-        "wiggle",
-        "pip",
-        "bo",
-        "luna",
-        "fizz"
+        {
+          "id": "wiggle",
+          "act": "jump"
+        },
+        {
+          "id": "pip",
+          "act": "jump"
+        },
+        {
+          "id": "bo",
+          "act": "jump"
+        },
+        {
+          "id": "luna",
+          "act": "jump"
+        },
+        {
+          "id": "fizz",
+          "act": "jump"
+        }
       ],
       "pause": 0.7
     },
@@ -191,7 +258,10 @@
       "scene": "meadow",
       "chars": [
         "wiggle",
-        "pip",
+        {
+          "id": "pip",
+          "act": "hop"
+        },
         "bo",
         "luna",
         "fizz"
@@ -200,7 +270,24 @@
     },
     {
       "voice": "wiggle",
-      "text": "Can you say hello? Hello! Wave to your friends!",
+      "text": "Can you say hello? Say hello to your friends!",
+      "scene": "meadow",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "wiggle"
+        },
+        "pip",
+        "bo",
+        "luna",
+        "fizz"
+      ],
+      "pause": 0.3
+    },
+    {
+      "silent": true,
+      "wait": 3.2,
+      "text": "Say hello!",
       "scene": "meadow",
       "chars": [
         "wiggle",
@@ -208,6 +295,98 @@
         "bo",
         "luna",
         "fizz"
+      ],
+      "pause": 0.2
+    },
+    {
+      "voice": "pip",
+      "text": "Hello!",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        {
+          "id": "pip",
+          "act": "wave"
+        },
+        "bo",
+        "luna",
+        "fizz"
+      ],
+      "pause": 0.15
+    },
+    {
+      "voice": "bo",
+      "text": "Hello!",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "pip",
+        {
+          "id": "bo",
+          "act": "wave"
+        },
+        "luna",
+        "fizz"
+      ],
+      "pause": 0.15
+    },
+    {
+      "voice": "luna",
+      "text": "Hello!",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "pip",
+        "bo",
+        {
+          "id": "luna",
+          "act": "wave"
+        },
+        "fizz"
+      ],
+      "pause": 0.15
+    },
+    {
+      "voice": "fizz",
+      "text": "Hello!",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "pip",
+        "bo",
+        "luna",
+        {
+          "id": "fizz",
+          "act": "wave"
+        }
+      ],
+      "pause": 0.15
+    },
+    {
+      "voice": "wiggle",
+      "text": "Hello, hello, hello! Great job! You are a good friend!",
+      "scene": "meadow",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "jump"
+        },
+        {
+          "id": "pip",
+          "act": "jump"
+        },
+        {
+          "id": "bo",
+          "act": "jump"
+        },
+        {
+          "id": "luna",
+          "act": "jump"
+        },
+        {
+          "id": "fizz",
+          "act": "jump"
+        }
       ],
       "pause": 0.7
     }

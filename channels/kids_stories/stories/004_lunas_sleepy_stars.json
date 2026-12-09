@@ -23,7 +23,10 @@
       "text": "The sun went down in Giggle Grove. The sky turned pink and purple.",
       "scene": "star_hill",
       "chars": [
-        "luna"
+        {
+          "id": "luna",
+          "act": "breathe"
+        }
       ],
       "pause": 1.1
     },
@@ -32,7 +35,10 @@
       "text": "It was bedtime. But Luna the bunny could not sleep.",
       "scene": "star_hill",
       "chars": [
-        "luna"
+        {
+          "id": "luna",
+          "act": "breathe"
+        }
       ],
       "pause": 1.1,
       "mood": "surprised"
@@ -42,7 +48,10 @@
       "text": "Hello, Luna. Why are you awake?",
       "scene": "star_hill",
       "chars": [
-        "wiggle",
+        {
+          "id": "wiggle",
+          "act": "walk"
+        },
         "luna"
       ],
       "pause": 1.1
@@ -53,17 +62,23 @@
       "scene": "star_hill",
       "chars": [
         "wiggle",
-        "luna"
+        {
+          "id": "luna",
+          "act": "breathe",
+          "mood": "sleepy"
+        }
       ],
-      "pause": 1.1,
-      "mood": "sleepy"
+      "pause": 1.1
     },
     {
       "voice": "wiggle",
       "text": "Let us count the stars. [1]One little star. Twinkle, twinkle.",
       "scene": "star_hill",
       "chars": [
-        "wiggle",
+        {
+          "id": "wiggle",
+          "act": "tiptoe"
+        },
         "luna"
       ],
       "pause": 1.2
@@ -74,7 +89,10 @@
       "scene": "star_hill",
       "chars": [
         "wiggle",
-        "luna"
+        {
+          "id": "luna",
+          "act": "breathe"
+        }
       ],
       "pause": 1.2
     },
@@ -85,21 +103,42 @@
       "chars": [
         "wiggle",
         "luna",
-        "pip"
+        {
+          "id": "pip",
+          "act": "tiptoe"
+        }
       ],
       "pause": 1.2
     },
     {
       "voice": "bo",
-      "text": "[5]Five little stars. Yawn.",
+      "text": "[5]Five little stars.",
       "scene": "star_hill",
       "chars": [
         "wiggle",
         "luna",
         "pip",
-        "bo"
+        {
+          "id": "bo",
+          "act": "breathe"
+        }
       ],
-      "pause": 1.2,
+      "pause": 0.8
+    },
+    {
+      "voice": "bo",
+      "text": "Yawn.",
+      "scene": "star_hill",
+      "chars": [
+        "wiggle",
+        "luna",
+        "pip",
+        {
+          "id": "bo",
+          "act": "yawn"
+        }
+      ],
+      "pause": 1.6,
       "mood": "sleepy"
     },
     {
@@ -111,7 +150,11 @@
         "luna",
         "pip",
         "bo",
-        "fizz"
+        {
+          "id": "fizz",
+          "act": "tiptoe",
+          "mood": "sleepy"
+        }
       ],
       "pause": 1.2,
       "mood": "sleepy"
@@ -121,14 +164,33 @@
       "text": "Now let us take a big, slow breath. In, and out. In, and out.",
       "scene": "star_hill",
       "chars": [
-        "wiggle",
-        "luna",
-        "pip",
-        "bo",
-        "fizz"
+        {
+          "id": "wiggle",
+          "act": "breathe",
+          "mood": "sleepy"
+        },
+        {
+          "id": "pip",
+          "act": "breathe",
+          "mood": "sleepy"
+        },
+        {
+          "id": "bo",
+          "act": "breathe",
+          "mood": "sleepy"
+        },
+        {
+          "id": "luna",
+          "act": "breathe",
+          "mood": "sleepy"
+        },
+        {
+          "id": "fizz",
+          "act": "breathe",
+          "mood": "sleepy"
+        }
       ],
-      "pause": 1.6,
-      "mood": "sleepy"
+      "pause": 1.6
     },
     {
       "voice": "narrator",
@@ -136,9 +198,18 @@
       "scene": "star_hill",
       "chars": [
         "wiggle",
-        "luna",
-        "pip",
-        "bo",
+        {
+          "id": "luna",
+          "act": "yawn"
+        },
+        {
+          "id": "pip",
+          "act": "yawn"
+        },
+        {
+          "id": "bo",
+          "act": "yawn"
+        },
         "fizz"
       ],
       "pause": 1.4,
@@ -149,11 +220,31 @@
       "text": "Soon, everyone was fast asleep, under the twinkling stars.",
       "scene": "star_hill",
       "chars": [
-        "wiggle",
-        "luna",
-        "pip",
-        "bo",
-        "fizz"
+        {
+          "id": "wiggle",
+          "act": "sleep",
+          "mood": "sleepy"
+        },
+        {
+          "id": "pip",
+          "act": "sleep",
+          "mood": "sleepy"
+        },
+        {
+          "id": "bo",
+          "act": "sleep",
+          "mood": "sleepy"
+        },
+        {
+          "id": "luna",
+          "act": "sleep",
+          "mood": "sleepy"
+        },
+        {
+          "id": "fizz",
+          "act": "sleep",
+          "mood": "sleepy"
+        }
       ],
       "pause": 1.6,
       "mood": "sleepy"
@@ -163,14 +254,35 @@
       "text": "Goodnight, Giggle Grove. Sweet dreams.",
       "scene": "star_hill",
       "chars": [
-        "wiggle",
-        "luna",
-        "pip",
-        "bo",
-        "fizz"
+        {
+          "id": "wiggle",
+          "act": "sleep",
+          "mood": "sleepy"
+        },
+        {
+          "id": "pip",
+          "act": "sleep",
+          "mood": "sleepy"
+        },
+        {
+          "id": "bo",
+          "act": "sleep",
+          "mood": "sleepy"
+        },
+        {
+          "id": "luna",
+          "act": "sleep",
+          "mood": "sleepy"
+        },
+        {
+          "id": "fizz",
+          "act": "sleep",
+          "mood": "sleepy"
+        }
       ],
       "pause": 1.6,
       "mood": "sleepy"
     }
-  ]
+  ],
+  "night": true
 }

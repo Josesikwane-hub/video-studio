@@ -20,7 +20,11 @@
       "text": "Fizz the fox loved to go fast.",
       "scene": "path",
       "chars": [
-        "fizz"
+        {
+          "id": "fizz",
+          "act": "zoom",
+          "dir": "right"
+        }
       ],
       "pause": 0.7
     },
@@ -29,7 +33,10 @@
       "text": "Zoom, zoom, zoom! I am the fastest fox!",
       "scene": "path",
       "chars": [
-        "fizz"
+        {
+          "id": "fizz",
+          "act": "jump"
+        }
       ],
       "pause": 0.7
     },
@@ -38,7 +45,10 @@
       "text": "Hello, Fizz! Look at the pretty flowers!",
       "scene": "path",
       "chars": [
-        "wiggle",
+        {
+          "id": "wiggle",
+          "act": "wiggle"
+        },
         "fizz"
       ],
       "pause": 0.7
@@ -49,7 +59,12 @@
       "scene": "path",
       "chars": [
         "wiggle",
-        "fizz"
+        {
+          "id": "fizz",
+          "act": "zoom",
+          "dir": "right",
+          "x": 0.8
+        }
       ],
       "pause": 0.7
     },
@@ -58,7 +73,11 @@
       "text": "Zoom! Fizz zoomed all the way to the pond. He did not see the puddle. Splash!",
       "scene": "pond",
       "chars": [
-        "fizz",
+        {
+          "id": "fizz",
+          "act": "zoom",
+          "dir": "right"
+        },
         "pip"
       ],
       "pause": 0.7,
@@ -69,8 +88,15 @@
       "text": "Oh no, Fizz! You are all wet!",
       "scene": "pond",
       "chars": [
-        "fizz",
-        "pip"
+        {
+          "id": "fizz",
+          "act": "shake",
+          "mood": "surprised"
+        },
+        {
+          "id": "pip",
+          "act": "hop"
+        }
       ],
       "pause": 0.7,
       "mood": "surprised"
@@ -80,7 +106,11 @@
       "text": "My tail is dripping. Drip, drip, drip.",
       "scene": "pond",
       "chars": [
-        "fizz",
+        {
+          "id": "fizz",
+          "act": "shake",
+          "mood": "sleepy"
+        },
         "pip"
       ],
       "pause": 0.7,
@@ -91,7 +121,10 @@
       "text": "Do not worry, Fizz. Let us go slowly together.",
       "scene": "pond",
       "chars": [
-        "wiggle",
+        {
+          "id": "wiggle",
+          "act": "walk"
+        },
         "fizz",
         "pip"
       ],
@@ -103,7 +136,10 @@
       "scene": "path",
       "chars": [
         "wiggle",
-        "fizz"
+        {
+          "id": "fizz",
+          "act": "tiptoe"
+        }
       ],
       "pause": 0.7
     },
@@ -112,7 +148,10 @@
       "text": "Step, step, step. What do you see?",
       "scene": "path",
       "chars": [
-        "wiggle",
+        {
+          "id": "wiggle",
+          "act": "walk"
+        },
         "fizz"
       ],
       "pause": 0.7
@@ -123,7 +162,10 @@
       "scene": "path",
       "chars": [
         "wiggle",
-        "fizz"
+        {
+          "id": "fizz",
+          "act": "jump"
+        }
       ],
       "pause": 0.7
     },
@@ -133,7 +175,10 @@
       "scene": "path",
       "chars": [
         "wiggle",
-        "fizz"
+        {
+          "id": "fizz",
+          "act": "wave"
+        }
       ],
       "pause": 0.7
     },
@@ -142,8 +187,14 @@
       "text": "Slowly, slowly, Fizz and Tiny Wiggle reached the meadow.",
       "scene": "meadow",
       "chars": [
-        "wiggle",
-        "fizz",
+        {
+          "id": "wiggle",
+          "act": "walk"
+        },
+        {
+          "id": "fizz",
+          "act": "tiptoe"
+        },
         "pip",
         "bo"
       ],
@@ -157,7 +208,10 @@
         "wiggle",
         "fizz",
         "pip",
-        "bo"
+        {
+          "id": "bo",
+          "act": "wave"
+        }
       ],
       "pause": 0.7
     },
@@ -167,7 +221,10 @@
       "scene": "meadow",
       "chars": [
         "wiggle",
-        "fizz",
+        {
+          "id": "fizz",
+          "act": "jump"
+        },
         "pip",
         "bo"
       ],
@@ -178,7 +235,10 @@
       "text": "When we slow down, we see wonderful things.",
       "scene": "meadow",
       "chars": [
-        "wiggle",
+        {
+          "id": "wiggle",
+          "act": "wiggle"
+        },
         "fizz",
         "pip",
         "bo"
