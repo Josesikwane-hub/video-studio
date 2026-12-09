@@ -43,5 +43,15 @@
       "trait": "playful, always rushing"
     }
   ],
-  "catchphrase": "Wiggle wiggle, giggle giggle!"
+  "catchphrase": "Wiggle wiggle, giggle giggle!",
+  "place": "Giggle Grove",
+  "opening_line": "Welcome to Giggle Grove! Wiggle wiggle, giggle giggle!",
+  "locations": {
+    "meadow": "sunny meeting place",
+    "leaf_home": "Tiny Wiggle's big leaf home",
+    "pond": "Pip's puddle pond",
+    "den": "Bo's cosy tree den",
+    "star_hill": "Luna's star hill (bedtime stories)",
+    "path": "Fizz's winding path (races, adventures)"
+  }
 }
