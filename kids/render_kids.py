@@ -7,6 +7,7 @@ Usage:
     add --fake-voice for a quick test with beeps instead of the narrator, --silent for no voice at all
 """
 import argparse
+import re
 import glob
 import json
 import math
@@ -29,8 +30,7 @@ W, H, FPS = 1920, 1080, 24
 ROOT = os.path.dirname(HERE)
 CONFIG = json.load(open(os.path.join(ROOT, "kids_config.json")))
 OUT_DIR = os.path.join(ROOT, "output")
-INTRO = "Welcome to Giggle Grove! Wiggle wiggle, giggle giggle!"
-OUTRO = "Bye bye! See you soon in Giggle Grove! Wiggle wiggle, giggle giggle!"
+CATCH = "Wiggle wiggle, giggle giggle!"
 POS = {1: [0.5], 2: [0.30, 0.70], 3: [0.20, 0.50, 0.80], 4: [0.14, 0.38, 0.62, 0.86], 5: [0.14, 0.32, 0.50, 0.68, 0.86]}
 FONT = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 58)
 LOGO = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 130)
@@ -58,10 +58,32 @@ def wav_duration(path):
         return w.getnframes() / float(w.getframerate())
 
 
-def narrate(text, wav):
+def parse_marks(text):
+    """'has two friends. [2]Two!' -> clean text, [(number, fraction of the line when it is said)]"""
+    words, marks, clean = text.split(), [], []
+    for w in words:
+        m = re.match(r"^\[(\d+)\](.*)$", w)
+        if m:
+            marks.append((int(m.group(1)), len(clean)))
+            w = m.group(2)
+        clean.append(w)
+    n = max(1, len(clean))
+    return " ".join(clean), [(num, idx / n) for num, idx in marks]
+
+
+def speech_text(text):
+    for k, v in CONFIG.get("pronunciations", {}).items():
+        text = re.sub(r"\b%s\b" % re.escape(k), v, text)
+    return text
+
+
+def narrate(text, wav, style=None):
+    ls = CONFIG.get("length_scale", 0.95)
+    if style:
+        ls = CONFIG.get(style, {}).get("length_scale", ls)
     cmd = [sys.executable, "-m", "piper", "--model", os.path.join(ROOT, CONFIG["voice_model"]), "--output_file", wav,
-           "--length_scale", str(CONFIG.get("length_scale", 0.95)), "--sentence_silence", "0.2"]
-    subprocess.run(cmd, input=text.encode(), check=True)
+           "--length_scale", str(ls), "--sentence_silence", "0.2"]
+    subprocess.run(cmd, input=speech_text(text).encode(), check=True)
     return wav_duration(wav)
 
 
@@ -96,17 +118,34 @@ def build_lines(story):
             cid = c if isinstance(c, str) else c["id"]
             if cid not in ids:
                 ids.append(cid)
+    # any line holding the catchphrase is split so the catchphrase gets its own happy, high, fast voice
+    out = []
+    for l in lines:
+        t = l["text"]
+        if CATCH in t and t.strip() != CATCH:
+            a, b = t.split(CATCH, 1)
+            if a.strip():
+                out.append(dict(l, text=a.strip(), pause=0.25))
+            out.append(dict(l, text=CATCH, style="excited", pause=l.get("pause", 0.9)))
+            if b.strip():
+                out.append(dict(l, text=b.strip()))
+        else:
+            out.append(l)
+    lines = out
+    everyone = (["wiggle"] + [i for i in ids if i != "wiggle"])[:5]
     if not story.get("no_intro"):
-        lines.insert(0, {"text": INTRO, "scene": "meadow", "chars": ["wiggle"], "speaker": "wiggle", "pause": 0.7, "intro": True})
-    lines.append({"text": OUTRO, "scene": "meadow", "chars": (["wiggle"] + [i for i in ids if i != "wiggle"])[:5],
-                  "speaker": "wiggle", "pause": 1.0, "outro": True})
+        lines.insert(0, {"text": "Welcome to Giggle Grove!", "scene": "meadow", "chars": ["wiggle"], "speaker": "wiggle", "pause": 0.2, "intro": True, "style": "welcome"})
+        lines.insert(1, {"text": CATCH, "scene": "meadow", "chars": ["wiggle"], "speaker": "wiggle", "pause": 0.8, "intro": True, "style": "excited"})
+    lines.append({"text": "Bye bye! See you soon in Giggle Grove!", "scene": "meadow", "chars": everyone, "speaker": "wiggle", "pause": 0.2, "style": "welcome"})
+    lines.append({"text": CATCH, "scene": "meadow", "chars": everyone, "speaker": "wiggle", "pause": 1.0, "style": "excited"})
     return lines
 
 
 def build_timeline(lines, durations):
     segs, t = [], 0.8
     for ln, dur in zip(lines, durations):
-        segs.append(dict(start=t, speak_end=t + dur, end=t + dur + ln.get("pause", 0.9), text=ln["text"], scene=ln["scene"],
+        clean, marks = parse_marks(ln["text"])
+        segs.append(dict(start=t, speak_end=t + dur, end=t + dur + ln.get("pause", 0.9), text=clean, marks=marks, style=ln.get("style"), scene=ln["scene"],
                          chars=norm_chars(ln.get("chars", []), ln.get("mood", "happy")), speaker=ln.get("speaker"),
                          intro=ln.get("intro", False)))
         t += dur + ln.get("pause", 0.9)
@@ -135,6 +174,24 @@ def pill_text(frame, text, y=40):
     for i, l in enumerate(lines):
         d.text(((W - d.textlength(l, font=FONT)) / 2, y + 12 + i * lh), l, font=FONT, fill=(255, 255, 255), stroke_width=1, stroke_fill=(40, 40, 110))
     return box[3]
+
+
+NUMFONT = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 330)
+NUMCOL = [(255, 90, 140), (255, 160, 50), (255, 205, 40), (90, 195, 110), (80, 170, 255), (170, 130, 255)]
+
+
+def numeral(frame, num, age):
+    """Big bouncy number that pops in the moment it is said."""
+    sc = pop(age)
+    txt = str(num)
+    lay = Image.new("RGBA", (520, 520), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    d.ellipse((30, 30, 490, 490), fill=(255, 255, 255, 235), outline=NUMCOL[(num - 1) % 6], width=14)
+    tw = d.textlength(txt, font=NUMFONT)
+    d.text(((520 - tw) / 2, 70), txt, font=NUMFONT, fill=NUMCOL[(num - 1) % 6], stroke_width=8, stroke_fill=(255, 255, 255))
+    size = max(4, int(520 * 0.78 * sc))
+    lay = lay.resize((size, size), Image.LANCZOS)
+    frame.alpha_composite(lay, (W // 2 - size // 2, 250 - size // 2 + 190 + int(math.sin(age * 6) * 6 if age > 0.4 else 0)))
 
 
 def logo(frame, t):
@@ -176,6 +233,13 @@ def frame_at(t, segs, speech_end):
         frame.alpha_composite(img, (int(gx - w / 2), int(gy - 0.9 * w)))
     if seg["intro"]:
         logo(frame, t)
+    shown = None
+    for num, frac in seg.get("marks", []):
+        ts = seg["start"] + frac * (seg["speak_end"] - seg["start"])
+        if t >= ts:
+            shown = (num, t - ts)
+    if shown:
+        numeral(frame, *shown)
     pill_text(frame, seg["text"])
     return frame.convert("RGB")
 
@@ -186,14 +250,16 @@ def build_audio(sid, wavs, segs, total, silent, seed, calm):
     inputs, filters, labels = [], [], []
     k = 0
     if not silent:
-        P = CONFIG.get("pitch", 1.06)
         for i, (seg, (wav, rec)) in enumerate(zip(segs, wavs)):
+            st = CONFIG.get(seg.get("style") or "", {})
+            P = st.get("pitch", CONFIG.get("pitch", 1.06))
+            gain = st.get("gain", 1.0)
             inputs += ["-i", wav]
             delay = int(seg["start"] * 1000)
             if rec:
                 f = f"[{k}:a]aresample=44100,adelay={delay}|{delay}[v{i}]"
             else:
-                f = (f"[{k}:a]aresample=22050,asetrate=22050*{P},aresample=44100,atempo={1 / P:.4f},adelay={delay}|{delay}[v{i}]")
+                f = (f"[{k}:a]aresample=22050,asetrate=22050*{P},aresample=44100,atempo={1 / P:.4f},volume={gain},adelay={delay}|{delay}[v{i}]")
             filters.append(f)
             labels.append(f"[v{i}]")
             k += 1
@@ -221,12 +287,13 @@ def render(story_path, silent=False, fake=False):
     for i, ln in enumerate(lines):
         rec = os.path.join(rec_dir, f"{i:02d}.wav")
         if silent:
-            durs.append(max(1.8, len(ln["text"].split()) / 2.4 + 0.3))
+            durs.append(max(1.8, len(parse_marks(ln["text"])[0].split()) / 2.4 + 0.3))
         elif os.path.exists(rec):                                         # owner-recorded narration wins
             durs.append(wav_duration(rec)); wavs.append((rec, True))
         else:
             wp = os.path.join(tmp, f"line{i:02d}.wav")
-            durs.append(fake_voice(ln["text"], wp) if fake else narrate(ln["text"], wp)); wavs.append((wp, False))
+            ct = parse_marks(ln["text"])[0]
+            durs.append(fake_voice(ct, wp) if fake else narrate(ct, wp, ln.get("style"))); wavs.append((wp, False))
     segs, speech_end = build_timeline(lines, durs)
     total = speech_end + 2.0
     audio = build_audio(sid, wavs, segs, total, silent, story.get("seed", 5), story.get("music") == "calm")

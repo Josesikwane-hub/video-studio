@@ -5,5 +5,21 @@
   "length_scale": 0.95,
   "pitch": 1.06,
   "music_level": 0.5,
-  "recorded_voice_dir": "voice_recordings"
+  "recorded_voice_dir": "voice_recordings",
+  "pronunciations": {
+    "Bo": "Boh",
+    "Bo's": "Boh's",
+    "Pip": "Pip",
+    "Fizz": "Fizz"
+  },
+  "excited": {
+    "pitch": 1.22,
+    "length_scale": 0.85,
+    "gain": 1.25
+  },
+  "welcome": {
+    "pitch": 1.12,
+    "length_scale": 0.9,
+    "gain": 1.1
+  }
 }

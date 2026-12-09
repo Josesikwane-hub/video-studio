@@ -53,7 +53,7 @@
       "speaker": "pip"
     },
     {
-      "text": "Now Tiny Wiggle has one friend. One!",
+      "text": "Now Tiny Wiggle has one friend. [1]One!",
       "scene": "pond",
       "chars": [
         "wiggle",
@@ -82,7 +82,7 @@
       "speaker": "bo"
     },
     {
-      "text": "Hello, Bo! Now Tiny Wiggle has two friends. Two!",
+      "text": "Hello, Bo! Now Tiny Wiggle has two friends. [2]Two!",
       "scene": "den",
       "chars": [
         "wiggle",
@@ -102,7 +102,7 @@
       "speaker": "luna"
     },
     {
-      "text": "Hello, Luna! Now Tiny Wiggle has three friends. Three!",
+      "text": "Hello, Luna! Now Tiny Wiggle has three friends. [3]Three!",
       "scene": "meadow",
       "chars": [
         "wiggle",
@@ -122,7 +122,7 @@
       "speaker": "fizz"
     },
     {
-      "text": "Hello, Fizz! Now Tiny Wiggle has four friends. Four!",
+      "text": "Hello, Fizz! Now Tiny Wiggle has four friends. [4]Four!",
       "scene": "path",
       "chars": [
         "wiggle",

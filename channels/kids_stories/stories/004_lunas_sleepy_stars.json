@@ -58,7 +58,7 @@
       "speaker": "luna"
     },
     {
-      "text": "Let us count the stars, said Tiny Wiggle. One little star. Twinkle, twinkle.",
+      "text": "Let us count the stars, said Tiny Wiggle. [1]One little star. Twinkle, twinkle.",
       "scene": "star_hill",
       "chars": [
         "wiggle",
@@ -68,7 +68,7 @@
       "speaker": "wiggle"
     },
     {
-      "text": "Two little stars. Twinkle, twinkle. Three little stars.",
+      "text": "[2]Two little stars. Twinkle, twinkle. [3]Three little stars.",
       "scene": "star_hill",
       "chars": [
         "wiggle",
@@ -78,7 +78,7 @@
       "speaker": "luna"
     },
     {
-      "text": "Pip waddled up the hill. Four little stars, quacked Pip, very quietly.",
+      "text": "Pip waddled up the hill. [4]Four little stars, quacked Pip, very quietly.",
       "scene": "star_hill",
       "chars": [
         "wiggle",
@@ -89,7 +89,7 @@
       "speaker": "pip"
     },
     {
-      "text": "Bo came with his blanket. Five little stars, said Bo, with a yawn.",
+      "text": "Bo came with his blanket. [5]Five little stars, said Bo, with a yawn.",
       "scene": "star_hill",
       "chars": [
         "wiggle",
@@ -102,7 +102,7 @@
       "mood": "sleepy"
     },
     {
-      "text": "Fizz tiptoed up. Six little stars, whispered Fizz. He did not zoom at all.",
+      "text": "Fizz tiptoed up. [6]Six little stars, whispered Fizz. He did not zoom at all.",
       "scene": "star_hill",
       "chars": [
         "wiggle",

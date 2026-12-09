@@ -85,7 +85,7 @@
       "speaker": "wiggle"
     },
     {
-      "text": "Then Bo took one tiny step outside. One step!",
+      "text": "Then Bo took one tiny step outside. [1]One step!",
       "scene": "den",
       "chars": [
         "wiggle",
@@ -95,7 +95,7 @@
       "speaker": "bo"
     },
     {
-      "text": "Pip waved. Hello, Bo! Bo took two steps. Two steps!",
+      "text": "Pip waved. Hello, Bo! Bo took two steps. [2]Two steps!",
       "scene": "meadow",
       "chars": [
         "wiggle",
@@ -106,7 +106,7 @@
       "speaker": "pip"
     },
     {
-      "text": "Luna hopped over. Hello, Bo! Bo took three steps. Three steps!",
+      "text": "Luna hopped over. Hello, Bo! Bo took three steps. [3]Three steps!",
       "scene": "meadow",
       "chars": [
         "wiggle",
@@ -117,7 +117,7 @@
       "speaker": "luna"
     },
     {
-      "text": "Fizz zoomed up, and slowed down just for Bo. Hello, Bo! Four steps!",
+      "text": "Fizz zoomed up, and slowed down just for Bo. Hello, Bo! [4]Four steps!",
       "scene": "meadow",
       "chars": [
         "wiggle",
