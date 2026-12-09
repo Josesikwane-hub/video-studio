@@ -46,3 +46,9 @@ Rotation rule: each week every monster appears once; never the same monster in t
 6. Keep uploads consistent (4/week). YPP targets: see README "Monetization notes".
 
 ## Extra scenes added in week 1: lake (use scene_text "out" for dock light off), window, door.
+
+## Kids' channel (started 2026-12-09; separate NEW YouTube account)
+- Owner choices: toddlers 2-4, bright cartoon, horizontal videos, female cheerful voice, animal adventures + lessons + fantasy. Channel name not chosen yet (5 ideas sent).
+- Four original characters drawn in kids/characters.py: Pip (duckling), Bo (bear cub), Luna (bunny), Fizz (fox). Details in channels/kids_stories/cast.json.
+- NEXT: owner approves characters -> build kids renderer (1920x1080, backgrounds, character animation, warm music, female Piper voice - check licence) -> write week-1 stories.
+- Owner is on a phone: consider making the workflow publish each MP4 as a direct download (GitHub Release) instead of a zip.

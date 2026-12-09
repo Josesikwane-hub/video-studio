@@ -1,0 +1,18 @@
+{
+  "channel_name": "TBD (owner choosing: Happy Hollow Tales / Wiggle Woods Stories / Little Meadow Friends / Sunny Burrow Tales / Tiny Paws Tales)",
+  "audience": "Toddlers 2-4",
+  "format": "Horizontal 1920x1080, 2-5 minutes",
+  "voice": "Female, cheerful (Piper voice to be chosen; licence must be verified)",
+  "style": "Bright cartoon, drawn in code (kids/characters.py)",
+  "rules": [
+    "Gentle, never scary. No flashing, no fast cuts.",
+    "One simple lesson per story. Repetition and a catchphrase.",
+    "Every story has a different plot. Mark videos 'made for kids' on upload."
+  ],
+  "characters": [
+    {"id": "pip", "name": "Pip", "kind": "duckling", "trait": "curious, loves puddles"},
+    {"id": "bo", "name": "Bo", "kind": "bear cub", "trait": "gentle, a bit shy, wears a blue scarf"},
+    {"id": "luna", "name": "Luna", "kind": "bunny", "trait": "brave, has a little gold star"},
+    {"id": "fizz", "name": "Fizz", "kind": "fox", "trait": "playful, always rushing"}
+  ]
+}
