@@ -1,5 +1,5 @@
 {
-  "channel_name": "TBD (owner choosing: Happy Hollow Tales / Wiggle Woods Stories / Little Meadow Friends / Sunny Burrow Tales / Tiny Paws Tales)",
+  "channel_name": "Tiny Wiggle Tales",
   "audience": "Toddlers 2-4",
   "format": "Horizontal 1920x1080, 2-5 minutes",
   "voice": "Female, cheerful (Piper voice to be chosen; licence must be verified)",
@@ -7,12 +7,40 @@
   "rules": [
     "Gentle, never scary. No flashing, no fast cuts.",
     "One simple lesson per story. Repetition and a catchphrase.",
-    "Every story has a different plot. Mark videos 'made for kids' on upload."
+    "Every story has a different plot. Mark videos 'made for kids' on upload.",
+    "Tiny Wiggle appears in every story; the friends help or are helped by him. Kids can learn to wiggle along (catchphrase idea: 'Wiggle wiggle, giggle giggle!')."
   ],
   "characters": [
-    {"id": "pip", "name": "Pip", "kind": "duckling", "trait": "curious, loves puddles"},
-    {"id": "bo", "name": "Bo", "kind": "bear cub", "trait": "gentle, a bit shy, wears a blue scarf"},
-    {"id": "luna", "name": "Luna", "kind": "bunny", "trait": "brave, has a little gold star"},
-    {"id": "fizz", "name": "Fizz", "kind": "fox", "trait": "playful, always rushing"}
+    {
+      "id": "wiggle",
+      "name": "Tiny Wiggle",
+      "kind": "rainbow caterpillar",
+      "role": "MAIN CHARACTER / mascot, in every story",
+      "trait": "tiny, curious, wiggles when happy; pink head, rainbow body, glowing antennae"
+    },
+    {
+      "id": "pip",
+      "name": "Pip",
+      "kind": "duckling",
+      "trait": "curious, loves puddles"
+    },
+    {
+      "id": "bo",
+      "name": "Bo",
+      "kind": "bear cub",
+      "trait": "gentle, a bit shy, wears a coral scarf"
+    },
+    {
+      "id": "luna",
+      "name": "Luna",
+      "kind": "bunny",
+      "trait": "brave, has a little gold star"
+    },
+    {
+      "id": "fizz",
+      "name": "Fizz",
+      "kind": "fox",
+      "trait": "playful, always rushing"
+    }
   ]
 }
