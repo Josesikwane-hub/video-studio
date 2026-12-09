@@ -3,7 +3,7 @@
   "status": "pink",
   "seed": 22,
   "lesson": "It is okay to feel shy; kind friends help you feel brave.",
-  "note": "Week 1, story 2. Voice licence not yet verified; or record your own narration. Mark as made for kids on upload.",
+  "note": "Week 1, story 2. Voices: Kokoro (Apache-2.0), one voice per character. Mark as made for kids on upload.",
   "title": "Bo Comes Out To Play | Shy Bear Story for Toddlers | Tiny Wiggle Tales",
   "description": "Bo the bear cub feels shy and stays inside his cosy den. Tiny Wiggle and friends find a gentle way to help. A story for toddlers about feeling shy. Wiggle wiggle, giggle giggle!",
   "tags": [
@@ -16,6 +16,7 @@
   ],
   "lines": [
     {
+      "voice": "narrator",
       "text": "It was a sunny day in Giggle Grove. Everyone was playing in the meadow.",
       "scene": "meadow",
       "chars": [
@@ -23,112 +24,159 @@
         "luna",
         "fizz"
       ],
-      "pause": 0.9
+      "pause": 0.7
     },
     {
-      "text": "But Bo the bear cub was not there. He was inside his cosy den.",
+      "voice": "fizz",
+      "text": "Where is Bo? I want to zoom with Bo!",
+      "scene": "meadow",
+      "chars": [
+        "pip",
+        "luna",
+        "fizz"
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "narrator",
+      "text": "Bo was inside his cosy den. He wanted to play, but his tummy felt wobbly.",
       "scene": "den",
       "chars": [
         "bo"
       ],
-      "pause": 1.0,
-      "speaker": "bo"
-    },
-    {
-      "text": "Bo wanted to play. But his tummy felt wobbly. He felt shy.",
-      "scene": "den",
-      "chars": [
-        "bo"
-      ],
-      "pause": 0.9,
-      "speaker": "bo",
+      "pause": 0.7,
       "mood": "sleepy"
     },
     {
+      "voice": "bo",
+      "text": "I feel shy.",
+      "scene": "den",
+      "chars": [
+        "bo"
+      ],
+      "pause": 0.7,
+      "mood": "sleepy"
+    },
+    {
+      "voice": "narrator",
       "text": "Tiny Wiggle wiggled up to the round door. Knock, knock, knock!",
       "scene": "den",
       "chars": [
         "wiggle",
         "bo"
       ],
-      "pause": 0.9,
-      "speaker": "wiggle"
+      "pause": 0.7
     },
     {
+      "voice": "wiggle",
       "text": "Hello, Bo! Do you want to come out and play?",
       "scene": "den",
       "chars": [
         "wiggle",
         "bo"
       ],
-      "pause": 0.9,
-      "speaker": "wiggle"
+      "pause": 0.7
     },
     {
-      "text": "I feel shy, said Bo. That is okay, said Tiny Wiggle. I can wiggle with you.",
+      "voice": "bo",
+      "text": "I feel a little shy.",
       "scene": "den",
       "chars": [
         "wiggle",
         "bo"
       ],
-      "pause": 0.9,
-      "speaker": "bo"
+      "pause": 0.7,
+      "mood": "sleepy"
     },
     {
-      "text": "So Tiny Wiggle wiggled. Wiggle, wiggle, wiggle! Bo smiled a little smile.",
+      "voice": "wiggle",
+      "text": "That is okay, Bo. I will wiggle with you!",
       "scene": "den",
       "chars": [
         "wiggle",
         "bo"
       ],
-      "pause": 0.9,
-      "speaker": "wiggle"
+      "pause": 0.7
     },
     {
-      "text": "Then Bo took one tiny step outside. [1]One step!",
+      "voice": "bo",
+      "text": "Okay. [1]One tiny step.",
       "scene": "den",
       "chars": [
         "wiggle",
         "bo"
       ],
-      "pause": 0.9,
-      "speaker": "bo"
+      "pause": 0.7
     },
     {
-      "text": "Pip waved. Hello, Bo! Bo took two steps. [2]Two steps!",
+      "voice": "pip",
+      "text": "Hello, Bo! Quack, quack!",
       "scene": "meadow",
       "chars": [
         "wiggle",
         "bo",
         "pip"
       ],
-      "pause": 0.9,
-      "speaker": "pip"
+      "pause": 0.7
     },
     {
-      "text": "Luna hopped over. Hello, Bo! Bo took three steps. [3]Three steps!",
+      "voice": "bo",
+      "text": "[2]Two steps.",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "bo",
+        "pip"
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "luna",
+      "text": "Hello, Bo! I like your scarf!",
       "scene": "meadow",
       "chars": [
         "wiggle",
         "bo",
         "luna"
       ],
-      "pause": 0.9,
-      "speaker": "luna"
+      "pause": 0.7
     },
     {
-      "text": "Fizz zoomed up, and slowed down just for Bo. Hello, Bo! [4]Four steps!",
+      "voice": "bo",
+      "text": "[3]Three steps. Thank you, Luna.",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "bo",
+        "luna"
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "fizz",
+      "text": "Hello, Bo! I will go slowly, just for you.",
       "scene": "meadow",
       "chars": [
         "wiggle",
         "bo",
         "fizz"
       ],
-      "pause": 0.9,
-      "speaker": "fizz"
+      "pause": 0.7
     },
     {
-      "text": "Bo was in the sunny meadow with all his friends.",
+      "voice": "bo",
+      "text": "[4]Four steps! I did it!",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "bo",
+        "fizz"
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "narrator",
+      "text": "Bo was in the sunny meadow with all his friends. His tummy did not feel wobbly anymore.",
       "scene": "meadow",
       "chars": [
         "wiggle",
@@ -137,10 +185,11 @@
         "luna",
         "fizz"
       ],
-      "pause": 0.9
+      "pause": 0.7
     },
     {
-      "text": "His tummy did not feel wobbly anymore. Bo felt brave!",
+      "voice": "bo",
+      "text": "I feel brave now!",
       "scene": "meadow",
       "chars": [
         "wiggle",
@@ -149,11 +198,11 @@
         "luna",
         "fizz"
       ],
-      "pause": 0.9,
-      "speaker": "bo"
+      "pause": 0.7
     },
     {
-      "text": "It is okay to feel shy. Friends are kind, and they help us feel brave.",
+      "voice": "wiggle",
+      "text": "It is okay to feel shy. Friends help us feel brave.",
       "scene": "meadow",
       "chars": [
         "wiggle",
@@ -162,8 +211,7 @@
         "luna",
         "fizz"
       ],
-      "pause": 0.9,
-      "speaker": "wiggle"
+      "pause": 0.7
     }
   ]
 }

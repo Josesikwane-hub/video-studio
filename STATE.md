@@ -62,3 +62,8 @@ Rotation rule: each week every monster appears once; never the same monster in t
 - Test render with fake voice passed (story 1 = 101 s, audio matches video). Frames checked: pond, characters, subtitles OK.
 - Workflow input `story`: all | glitch | kids | path. Results are published as a GitHub Release (tap each .mp4 to download on a phone).
 - OPEN: kids voice is a placeholder (hfc_female); licence NOT verified. Either user picks/records voice. Glitch Alan licence also unverified.
+
+## Voices update (kids)
+- Kids now use Kokoro-82M (Apache-2.0) with one voice per character (kids_config.json "voices"): narrator af_heart, wiggle af_bella, pip af_kore, bo am_michael, luna bf_emma, fizz am_fenrir; pitch tweaked per character. Stories are dialogue ("voice" per line).
+- Catchphrase "Wiggle wiggle, giggle giggle!" is Tiny Wiggle's voice with style "excited" (higher, faster, louder).
+- Glitch_Scenes still uses Piper Alan (licence unverified) - could move to Kokoro (bm_george / bm_fable) too.

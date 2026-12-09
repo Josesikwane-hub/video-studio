@@ -3,7 +3,7 @@
   "status": "pink",
   "seed": 11,
   "lesson": "Saying hello makes friends. Counting 1-4.",
-  "note": "Week 1, story 1. Voice licence not yet verified; or record your own narration. Mark as made for kids on upload.",
+  "note": "Week 1, story 1. Voices: Kokoro (Apache-2.0), one voice per character. Mark as made for kids on upload.",
   "title": "Tiny Wiggle Says Hello! | Kids Story for Toddlers | Tiny Wiggle Tales",
   "description": "Tiny Wiggle the rainbow caterpillar wakes up in Giggle Grove and says hello to Pip, Bo, Luna and Fizz. Count the friends with us! A gentle story for toddlers about saying hello. Wiggle wiggle, giggle giggle!",
   "tags": [
@@ -16,123 +16,165 @@
   ],
   "lines": [
     {
-      "text": "Tiny Wiggle woke up on his big green leaf. Good morning, Giggle Grove!",
+      "voice": "narrator",
+      "text": "Tiny Wiggle woke up on his big green leaf.",
       "scene": "leaf_home",
       "chars": [
         "wiggle"
       ],
-      "pause": 0.9,
-      "speaker": "wiggle"
+      "pause": 0.7
     },
     {
-      "text": "He stretched his tiny body. Wiggle, wiggle, wiggle!",
+      "voice": "wiggle",
+      "text": "Good morning, Giggle Grove! Time to wiggle!",
       "scene": "leaf_home",
       "chars": [
         "wiggle"
       ],
-      "pause": 0.9,
-      "speaker": "wiggle"
+      "pause": 0.7
     },
     {
-      "text": "Tiny Wiggle wiggled down to the pond. Splash, splash! There was Pip the duckling!",
+      "voice": "narrator",
+      "text": "Wiggle, wiggle, wiggle! Down to the pond he went.",
+      "scene": "pond",
+      "chars": [
+        "wiggle"
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "pip",
+      "text": "Quack, quack! Who is that?",
       "scene": "pond",
       "chars": [
         "wiggle",
         "pip"
       ],
-      "pause": 0.9
+      "pause": 0.7
     },
     {
-      "text": "Hello, Pip! said Tiny Wiggle. Hello, Tiny Wiggle! quacked Pip. Quack, quack!",
+      "voice": "wiggle",
+      "text": "Hello, Pip! It is me, Tiny Wiggle!",
       "scene": "pond",
       "chars": [
         "wiggle",
         "pip"
       ],
-      "pause": 0.9,
-      "speaker": "pip"
+      "pause": 0.7
     },
     {
-      "text": "Now Tiny Wiggle has one friend. [1]One!",
+      "voice": "pip",
+      "text": "Hello, Tiny Wiggle! Quack, quack!",
       "scene": "pond",
       "chars": [
         "wiggle",
         "pip"
       ],
-      "pause": 0.9,
-      "speaker": "wiggle"
+      "pause": 0.7
     },
     {
-      "text": "Next, Tiny Wiggle wiggled to Bo's cosy den. Knock, knock, knock!",
+      "voice": "wiggle",
+      "text": "Hooray! I have [1]one friend! One!",
+      "scene": "pond",
+      "chars": [
+        "wiggle",
+        "pip"
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "narrator",
+      "text": "Next, Tiny Wiggle went to a cosy den. Knock, knock, knock!",
       "scene": "den",
       "chars": [
         "wiggle",
         "bo"
       ],
-      "pause": 0.9
+      "pause": 0.7
     },
     {
-      "text": "Bo peeked out. He was a little bit shy. Hello, Tiny Wiggle, said Bo, very softly.",
+      "voice": "bo",
+      "text": "Um... hello, Tiny Wiggle.",
       "scene": "den",
       "chars": [
         "wiggle",
         "bo"
       ],
-      "pause": 0.9,
-      "speaker": "bo"
+      "pause": 0.7
     },
     {
-      "text": "Hello, Bo! Now Tiny Wiggle has two friends. [2]Two!",
+      "voice": "wiggle",
+      "text": "Hello, Bo! Now I have [2]two friends! Two!",
       "scene": "den",
       "chars": [
         "wiggle",
         "bo"
       ],
-      "pause": 0.9,
-      "speaker": "wiggle"
+      "pause": 0.7
     },
     {
-      "text": "Then they saw Luna the bunny, hopping in the meadow. Hop, hop, hop!",
+      "voice": "narrator",
+      "text": "Hop, hop, hop! A bunny came hopping by.",
       "scene": "meadow",
       "chars": [
         "wiggle",
         "luna"
       ],
-      "pause": 0.9,
-      "speaker": "luna"
+      "pause": 0.7
     },
     {
-      "text": "Hello, Luna! Now Tiny Wiggle has three friends. [3]Three!",
+      "voice": "luna",
+      "text": "Hello, Tiny Wiggle! I am Luna!",
       "scene": "meadow",
       "chars": [
         "wiggle",
         "luna"
       ],
-      "pause": 0.9,
-      "speaker": "wiggle"
+      "pause": 0.7
     },
     {
-      "text": "Zoom! Here came Fizz the fox, running down the path. Zoom, zoom, zoom!",
+      "voice": "wiggle",
+      "text": "Hello, Luna! Now I have [3]three friends! Three!",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "luna"
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "narrator",
+      "text": "Zoom, zoom, zoom! Here came someone very fast.",
       "scene": "path",
       "chars": [
         "wiggle",
         "fizz"
       ],
-      "pause": 0.9,
-      "speaker": "fizz"
+      "pause": 0.7
     },
     {
-      "text": "Hello, Fizz! Now Tiny Wiggle has four friends. [4]Four!",
+      "voice": "fizz",
+      "text": "Hello, hello, hello! I am Fizz!",
       "scene": "path",
       "chars": [
         "wiggle",
         "fizz"
       ],
-      "pause": 0.9,
-      "speaker": "wiggle"
+      "pause": 0.7
     },
     {
-      "text": "All five friends played in the sunny meadow. Hip, hip, hooray!",
+      "voice": "wiggle",
+      "text": "Hello, Fizz! Now I have [4]four friends! Four!",
+      "scene": "path",
+      "chars": [
+        "wiggle",
+        "fizz"
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "narrator",
+      "text": "All five friends played together in the sunny meadow.",
       "scene": "meadow",
       "chars": [
         "wiggle",
@@ -141,10 +183,11 @@
         "luna",
         "fizz"
       ],
-      "pause": 0.9
+      "pause": 0.7
     },
     {
-      "text": "Saying hello made Tiny Wiggle so happy. Hello is a magic word!",
+      "voice": "pip",
+      "text": "Hello is a magic word!",
       "scene": "meadow",
       "chars": [
         "wiggle",
@@ -153,11 +196,11 @@
         "luna",
         "fizz"
       ],
-      "pause": 0.9,
-      "speaker": "wiggle"
+      "pause": 0.7
     },
     {
-      "text": "Can you say hello? Hello! Now wave to your friends.",
+      "voice": "wiggle",
+      "text": "Can you say hello? Hello! Wave to your friends!",
       "scene": "meadow",
       "chars": [
         "wiggle",
@@ -166,8 +209,7 @@
         "luna",
         "fizz"
       ],
-      "pause": 0.9,
-      "speaker": "wiggle"
+      "pause": 0.7
     }
   ]
 }

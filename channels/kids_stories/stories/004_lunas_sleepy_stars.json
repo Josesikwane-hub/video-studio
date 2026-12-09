@@ -4,7 +4,7 @@
   "seed": 44,
   "music": "calm",
   "lesson": "A calm bedtime routine: counting stars, a deep breath, and sleep.",
-  "note": "Week 1, story 4 (bedtime). Voice licence not yet verified; or record your own narration. Mark as made for kids on upload.",
+  "note": "Week 1, story 4 (bedtime). Voices: Kokoro (Apache-2.0), one voice per character. Mark as made for kids on upload.",
   "title": "Luna's Sleepy Stars | Bedtime Story for Toddlers | Tiny Wiggle Tales",
   "description": "It is bedtime in Giggle Grove, but Luna the bunny cannot sleep. Tiny Wiggle and friends count the stars with her until her eyes feel heavy. A calm bedtime story for toddlers. Wiggle wiggle, giggle giggle!",
   "tags": [
@@ -19,77 +19,79 @@
   ],
   "lines": [
     {
+      "voice": "narrator",
       "text": "The sun went down in Giggle Grove. The sky turned pink and purple.",
       "scene": "star_hill",
       "chars": [
         "luna"
       ],
-      "pause": 1.1,
-      "speaker": "luna"
+      "pause": 1.1
     },
     {
+      "voice": "narrator",
       "text": "It was bedtime. But Luna the bunny could not sleep.",
       "scene": "star_hill",
       "chars": [
         "luna"
       ],
       "pause": 1.1,
-      "speaker": "luna",
       "mood": "surprised"
     },
     {
-      "text": "Tiny Wiggle wiggled up the hill, very slowly. Wiggle, wiggle.",
+      "voice": "wiggle",
+      "text": "Hello, Luna. Why are you awake?",
+      "scene": "star_hill",
+      "chars": [
+        "wiggle",
+        "luna"
+      ],
+      "pause": 1.1
+    },
+    {
+      "voice": "luna",
+      "text": "I cannot sleep, Tiny Wiggle.",
       "scene": "star_hill",
       "chars": [
         "wiggle",
         "luna"
       ],
       "pause": 1.1,
-      "speaker": "wiggle"
+      "mood": "sleepy"
     },
     {
-      "text": "Hello, Luna. Why are you awake? I cannot sleep, whispered Luna.",
+      "voice": "wiggle",
+      "text": "Let us count the stars. [1]One little star. Twinkle, twinkle.",
       "scene": "star_hill",
       "chars": [
         "wiggle",
         "luna"
       ],
-      "pause": 1.1,
-      "speaker": "luna"
+      "pause": 1.2
     },
     {
-      "text": "Let us count the stars, said Tiny Wiggle. [1]One little star. Twinkle, twinkle.",
+      "voice": "luna",
+      "text": "[2]Two little stars. [3]Three little stars.",
       "scene": "star_hill",
       "chars": [
         "wiggle",
         "luna"
       ],
-      "pause": 1.2,
-      "speaker": "wiggle"
+      "pause": 1.2
     },
     {
-      "text": "[2]Two little stars. Twinkle, twinkle. [3]Three little stars.",
-      "scene": "star_hill",
-      "chars": [
-        "wiggle",
-        "luna"
-      ],
-      "pause": 1.2,
-      "speaker": "luna"
-    },
-    {
-      "text": "Pip waddled up the hill. [4]Four little stars, quacked Pip, very quietly.",
+      "voice": "pip",
+      "text": "[4]Four little stars, quack, very quietly.",
       "scene": "star_hill",
       "chars": [
         "wiggle",
         "luna",
         "pip"
       ],
-      "pause": 1.2,
-      "speaker": "pip"
+      "pause": 1.2
     },
     {
-      "text": "Bo came with his blanket. [5]Five little stars, said Bo, with a yawn.",
+      "voice": "bo",
+      "text": "[5]Five little stars. Yawn.",
       "scene": "star_hill",
       "chars": [
         "wiggle",
@@ -98,11 +100,11 @@
         "bo"
       ],
       "pause": 1.2,
-      "speaker": "bo",
       "mood": "sleepy"
     },
     {
-      "text": "Fizz tiptoed up. [6]Six little stars, whispered Fizz. He did not zoom at all.",
+      "voice": "fizz",
+      "text": "[6]Six little stars. I am not zooming at all.",
       "scene": "star_hill",
       "chars": [
         "wiggle",
@@ -112,10 +114,10 @@
         "fizz"
       ],
       "pause": 1.2,
-      "speaker": "fizz",
       "mood": "sleepy"
     },
     {
+      "voice": "wiggle",
       "text": "Now let us take a big, slow breath. In, and out. In, and out.",
       "scene": "star_hill",
       "chars": [
@@ -126,10 +128,10 @@
         "fizz"
       ],
       "pause": 1.6,
-      "speaker": "wiggle",
       "mood": "sleepy"
     },
     {
+      "voice": "narrator",
       "text": "Luna's eyes felt heavy. Pip's eyes felt heavy. Bo's eyes felt heavy.",
       "scene": "star_hill",
       "chars": [
@@ -140,10 +142,10 @@
         "fizz"
       ],
       "pause": 1.4,
-      "speaker": "wiggle",
       "mood": "sleepy"
     },
     {
+      "voice": "narrator",
       "text": "Soon, everyone was fast asleep, under the twinkling stars.",
       "scene": "star_hill",
       "chars": [
@@ -154,11 +156,11 @@
         "fizz"
       ],
       "pause": 1.6,
-      "speaker": "wiggle",
       "mood": "sleepy"
     },
     {
-      "text": "Goodnight, Luna. Goodnight, Giggle Grove. Sweet dreams.",
+      "voice": "wiggle",
+      "text": "Goodnight, Giggle Grove. Sweet dreams.",
       "scene": "star_hill",
       "chars": [
         "wiggle",
@@ -168,7 +170,6 @@
         "fizz"
       ],
       "pause": 1.6,
-      "speaker": "wiggle",
       "mood": "sleepy"
     }
   ]

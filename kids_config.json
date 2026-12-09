@@ -1,7 +1,7 @@
 {
   "voice_model": "voices/en_US-hfc_female-medium.onnx",
   "voice_download_base": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/hfc_female/medium/en_US-hfc_female-medium",
-  "voice_licence_checked": false,
+  "voice_licence_checked": "Kokoro-82M weights are Apache-2.0 (model card, checked). Voice packs trained on permissive/synthetic data per model card.",
   "length_scale": 0.95,
   "pitch": 1.06,
   "music_level": 0.5,
@@ -12,14 +12,50 @@
     "Pip": "Pip",
     "Fizz": "Fizz"
   },
-  "excited": {
-    "pitch": 1.22,
-    "length_scale": 0.85,
-    "gain": 1.25
+  "engine": "kokoro",
+  "kokoro_lang": "a",
+  "voices": {
+    "narrator": {
+      "kokoro": "af_heart",
+      "speed": 0.95,
+      "pitch": 1.0
+    },
+    "wiggle": {
+      "kokoro": "af_bella",
+      "speed": 1.05,
+      "pitch": 1.18
+    },
+    "pip": {
+      "kokoro": "af_kore",
+      "speed": 1.08,
+      "pitch": 1.3
+    },
+    "bo": {
+      "kokoro": "am_michael",
+      "speed": 0.92,
+      "pitch": 1.15
+    },
+    "luna": {
+      "kokoro": "bf_emma",
+      "speed": 0.95,
+      "pitch": 1.16
+    },
+    "fizz": {
+      "kokoro": "am_fenrir",
+      "speed": 1.15,
+      "pitch": 1.28
+    }
   },
-  "welcome": {
-    "pitch": 1.12,
-    "length_scale": 0.9,
-    "gain": 1.1
+  "styles": {
+    "excited": {
+      "pitch": 1.12,
+      "speed": 1.12,
+      "gain": 1.25
+    },
+    "welcome": {
+      "pitch": 1.05,
+      "speed": 1.03,
+      "gain": 1.1
+    }
   }
 }

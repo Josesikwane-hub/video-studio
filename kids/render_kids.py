@@ -77,14 +77,25 @@ def speech_text(text):
     return text
 
 
-def narrate(text, wav, style=None):
-    ls = CONFIG.get("length_scale", 0.95)
-    if style:
-        ls = CONFIG.get(style, {}).get("length_scale", ls)
-    cmd = [sys.executable, "-m", "piper", "--model", os.path.join(ROOT, CONFIG["voice_model"]), "--output_file", wav,
-           "--length_scale", str(ls), "--sentence_silence", "0.2"]
-    subprocess.run(cmd, input=speech_text(text).encode(), check=True)
-    return wav_duration(wav)
+_kpipe = {}
+
+
+def kokoro_say(text, voice, speed, wav):
+    import soundfile as sf
+    if "p" not in _kpipe:
+        from kokoro import KPipeline
+        _kpipe["p"] = KPipeline(lang_code=CONFIG.get("kokoro_lang", "a"))
+    chunks = [a for _, _, a in _kpipe["p"](text, voice=voice, speed=speed)]
+    audio = np.concatenate([np.asarray(x, dtype=np.float32) for x in chunks])
+    audio = np.concatenate([audio, np.zeros(int(0.15 * 24000), dtype=np.float32)])
+    sf.write(wav, audio, 24000)
+    return len(audio) / 24000.0
+
+
+def narrate(text, wav, voice="narrator", style=None):
+    vc = CONFIG["voices"].get(voice, CONFIG["voices"]["narrator"])
+    st = CONFIG.get("styles", {}).get(style or "", {})
+    return kokoro_say(speech_text(text), vc["kokoro"], vc.get("speed", 1.0) * st.get("speed", 1.0), wav)
 
 
 def fake_voice(text, wav):
@@ -126,7 +137,7 @@ def build_lines(story):
             a, b = t.split(CATCH, 1)
             if a.strip():
                 out.append(dict(l, text=a.strip(), pause=0.25))
-            out.append(dict(l, text=CATCH, style="excited", pause=l.get("pause", 0.9)))
+            out.append(dict(l, text=CATCH, style="excited", voice="wiggle", pause=l.get("pause", 0.9)))
             if b.strip():
                 out.append(dict(l, text=b.strip()))
         else:
@@ -134,10 +145,10 @@ def build_lines(story):
     lines = out
     everyone = (["wiggle"] + [i for i in ids if i != "wiggle"])[:5]
     if not story.get("no_intro"):
-        lines.insert(0, {"text": "Welcome to Giggle Grove!", "scene": "meadow", "chars": ["wiggle"], "speaker": "wiggle", "pause": 0.2, "intro": True, "style": "welcome"})
-        lines.insert(1, {"text": CATCH, "scene": "meadow", "chars": ["wiggle"], "speaker": "wiggle", "pause": 0.8, "intro": True, "style": "excited"})
-    lines.append({"text": "Bye bye! See you soon in Giggle Grove!", "scene": "meadow", "chars": everyone, "speaker": "wiggle", "pause": 0.2, "style": "welcome"})
-    lines.append({"text": CATCH, "scene": "meadow", "chars": everyone, "speaker": "wiggle", "pause": 1.0, "style": "excited"})
+        lines.insert(0, {"text": "Welcome to Giggle Grove!", "scene": "meadow", "chars": ["wiggle"], "voice": "narrator", "pause": 0.2, "intro": True, "style": "welcome"})
+        lines.insert(1, {"text": CATCH, "scene": "meadow", "chars": ["wiggle"], "voice": "wiggle", "pause": 0.8, "intro": True, "style": "excited"})
+    lines.append({"text": "Bye bye! See you soon in Giggle Grove!", "scene": "meadow", "chars": everyone, "voice": "narrator", "pause": 0.2, "style": "welcome"})
+    lines.append({"text": CATCH, "scene": "meadow", "chars": everyone, "voice": "wiggle", "pause": 1.0, "style": "excited"})
     return lines
 
 
@@ -146,7 +157,7 @@ def build_timeline(lines, durations):
     for ln, dur in zip(lines, durations):
         clean, marks = parse_marks(ln["text"])
         segs.append(dict(start=t, speak_end=t + dur, end=t + dur + ln.get("pause", 0.9), text=clean, marks=marks, style=ln.get("style"), scene=ln["scene"],
-                         chars=norm_chars(ln.get("chars", []), ln.get("mood", "happy")), speaker=ln.get("speaker"),
+                         chars=norm_chars(ln.get("chars", []), ln.get("mood", "happy")), speaker=ln.get("voice") if ln.get("voice", "narrator") != "narrator" else None, voice=ln.get("voice", "narrator"),
                          intro=ln.get("intro", False)))
         t += dur + ln.get("pause", 0.9)
     return segs, t
@@ -251,15 +262,16 @@ def build_audio(sid, wavs, segs, total, silent, seed, calm):
     k = 0
     if not silent:
         for i, (seg, (wav, rec)) in enumerate(zip(segs, wavs)):
-            st = CONFIG.get(seg.get("style") or "", {})
-            P = st.get("pitch", CONFIG.get("pitch", 1.06))
+            st = CONFIG.get("styles", {}).get(seg.get("style") or "", {})
+            vc = CONFIG["voices"].get(seg.get("voice", "narrator"), {})
+            P = vc.get("pitch", 1.0) * st.get("pitch", 1.0)
             gain = st.get("gain", 1.0)
             inputs += ["-i", wav]
             delay = int(seg["start"] * 1000)
             if rec:
                 f = f"[{k}:a]aresample=44100,adelay={delay}|{delay}[v{i}]"
             else:
-                f = (f"[{k}:a]aresample=22050,asetrate=22050*{P},aresample=44100,atempo={1 / P:.4f},volume={gain},adelay={delay}|{delay}[v{i}]")
+                f = (f"[{k}:a]aresample=24000,asetrate=24000*{P:.4f},aresample=44100,atempo={1 / P:.4f},volume={gain},adelay={delay}|{delay}[v{i}]")
             filters.append(f)
             labels.append(f"[v{i}]")
             k += 1
@@ -293,7 +305,7 @@ def render(story_path, silent=False, fake=False):
         else:
             wp = os.path.join(tmp, f"line{i:02d}.wav")
             ct = parse_marks(ln["text"])[0]
-            durs.append(fake_voice(ct, wp) if fake else narrate(ct, wp, ln.get("style"))); wavs.append((wp, False))
+            durs.append(fake_voice(ct, wp) if fake else narrate(ct, wp, ln.get("voice", "narrator"), ln.get("style"))); wavs.append((wp, False))
     segs, speech_end = build_timeline(lines, durs)
     total = speech_end + 2.0
     audio = build_audio(sid, wavs, segs, total, silent, story.get("seed", 5), story.get("music") == "calm")
