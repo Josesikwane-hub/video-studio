@@ -53,8 +53,29 @@ FONT_END = load_font(96)
 
 
 # ---------------------------------------------------------------- voice
+VOICE_SR = 22050
+_kpipe = {}
+
+
+def kokoro_line(text, wav_path):
+    """Kokoro-82M (Apache-2.0) narration. Used when GLITCH_VOICE=kokoro."""
+    import soundfile as sf
+    if "p" not in _kpipe:
+        from kokoro import KPipeline
+        _kpipe["p"] = KPipeline(lang_code="b")
+    chunks = [np.asarray(a, dtype=np.float32) for _, _, a in
+              _kpipe["p"](text, voice=CONFIG.get("kokoro_voice", "bm_george"), speed=CONFIG.get("kokoro_speed", 0.88))]
+    audio = np.concatenate(chunks + [np.zeros(int(0.2 * 24000), dtype=np.float32)])
+    sf.write(wav_path, audio, 24000)
+    return len(audio) / 24000.0
+
+
 def voice_for_line(text, wav_path):
-    """Make a wav with Piper. Returns duration in seconds."""
+    """Make a wav with Piper (or Kokoro when GLITCH_VOICE=kokoro). Returns duration in seconds."""
+    if os.environ.get("GLITCH_VOICE") == "kokoro":
+        global VOICE_SR
+        VOICE_SR = 24000
+        return kokoro_line(text, wav_path)
     voice = CONFIG["voice_model"]
     cmd = [sys.executable, "-m", "piper", "--model", voice, "--output_file", wav_path,
            "--length_scale", str(CONFIG.get("length_scale", 1.15)),
@@ -277,7 +298,7 @@ def build_audio(story_id, wavs, segs, total, silent, seed):
             inputs += ["-i", wav]
             delay = int(seg["start"] * 1000)
             pitch = CONFIG.get("pitch", 0.93)
-            f = (f"[{k}:a]asetrate=22050*{pitch},aresample=44100,atempo={1/pitch:.4f},"
+            f = (f"[{k}:a]aresample={VOICE_SR},asetrate={VOICE_SR}*{pitch},aresample=44100,atempo={1/pitch:.4f},"
                  f"adelay={delay}|{delay}")
             if seg["danger"] > 0.55:
                 f += ",aecho=0.8:0.6:40|90:0.35|0.25"

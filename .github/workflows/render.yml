@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       story:
-        description: "'all' (everything), 'glitch' (Glitch_Scenes only), 'kids' (Tiny Wiggle Tales only), or a path to one story .json"
+        description: "'all' (everything), 'glitch' (Glitch_Scenes only), 'glitch-kokoro' (Glitch_Scenes with the Kokoro voice, files end _kokoro), 'kids' (Tiny Wiggle Tales only), or a path to one story .json"
         required: true
         default: "all"
 
@@ -48,6 +48,9 @@ jobs:
           case "$STORY" in
             all)    python render/render.py all; python kids/render_kids.py all ;;
             glitch) python render/render.py all ;;
+            glitch-kokoro)
+              GLITCH_VOICE=kokoro python render/render.py all
+              for f in output/gs*.mp4; do mv "$f" "${f%.mp4}_kokoro.mp4"; done ;;
             kids)   python kids/render_kids.py all ;;
             *)      case "$STORY" in
                       *kids_stories*) python kids/render_kids.py "$STORY" ;;
