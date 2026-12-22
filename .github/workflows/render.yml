@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       story:
-        description: "'all' (everything), 'glitch' (Glitch_Scenes only), 'glitch-kokoro' (Glitch_Scenes with the Kokoro voice, files end _kokoro), 'kids' (Tiny Wiggle Tales only), or a path to one story .json"
+        description: "'all' (everything), 'glitch' (Glitch_Scenes only), 'glitch-kokoro' (Glitch_Scenes with the Kokoro voice, files end _kokoro), 'kids' (Tiny Wiggle Tales only), 'week2' (the 4 new Glitch Shorts with Kokoro + the 4 new kids episodes), or a path to one story .json"
         required: true
         default: "all"
 
@@ -52,6 +52,10 @@ jobs:
               GLITCH_VOICE=kokoro python render/render.py all
               for f in output/gs*.mp4; do mv "$f" "${f%.mp4}_kokoro.mp4"; done ;;
             kids)   python kids/render_kids.py all ;;
+            week2)
+              for f in channels/glitch_scenes/stories/00[5-8]_*.json; do GLITCH_VOICE=kokoro python render/render.py "$f"; done
+              for f in output/gs*.mp4; do mv "$f" "${f%.mp4}_kokoro.mp4"; done
+              for f in channels/kids_stories/stories/00[5-8]_*.json; do python kids/render_kids.py "$f"; done ;;
             *)      case "$STORY" in
                       *kids_stories*) python kids/render_kids.py "$STORY" ;;
                       *)              python render/render.py "$STORY" ;;

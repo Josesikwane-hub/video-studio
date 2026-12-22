@@ -1,0 +1,70 @@
+{
+  "id": "gs007_fourteen_stairs",
+  "file_code": "GS-007 // ENTITY-04",
+  "status": "pink",
+  "monster": "crawler",
+  "seed": 77,
+  "note": "Week 2, video 3. Monster: The Crawler. Needs you: watch the render, then post.",
+  "title": "My House Has 13 Stairs. Last Night I Counted 14. #shorts",
+  "description": "I counted again. Something else was counting with me. #horror #creepy #scarystories #stairs #shorts",
+  "tags": [
+    "horror shorts",
+    "creepy stairs",
+    "scary stories",
+    "glitch horror",
+    "creepypasta"
+  ],
+  "lines": [
+    {
+      "text": "My house has thirteen stairs. I have counted them all my life.",
+      "pause": 0.8,
+      "scene": "corridor"
+    },
+    {
+      "text": "Last night, I counted fourteen.",
+      "pause": 0.8,
+      "scene": "corridor"
+    },
+    {
+      "text": "I counted again. Fourteen.",
+      "pause": 0.7,
+      "scene": "clock",
+      "scene_text": "03:13"
+    },
+    {
+      "text": "I turned on the light, and there were thirteen.",
+      "pause": 0.8,
+      "scene": "bedroom"
+    },
+    {
+      "text": "I turned it off. And I heard a quiet voice, counting along with me.",
+      "pause": 0.9,
+      "scene": "static"
+    },
+    {
+      "text": "One. Two. Three. Slowly. Right behind my ear.",
+      "pause": 0.8,
+      "scene": "eyes"
+    },
+    {
+      "text": "I ran for the bottom. Eleven. Twelve. Thirteen.",
+      "pause": 0.8,
+      "scene": "door"
+    },
+    {
+      "text": "Then I heard it say fourteen. But I was already off the stairs.",
+      "pause": 0.9,
+      "scene": "corridor"
+    },
+    {
+      "text": "The sound was coming from above me.",
+      "pause": 0.9,
+      "scene": "window"
+    },
+    {
+      "text": "The fourteenth step was on the ceiling. And it was coming down, one hand at a time.",
+      "pause": 1.6,
+      "scene": "crawler"
+    }
+  ]
+}

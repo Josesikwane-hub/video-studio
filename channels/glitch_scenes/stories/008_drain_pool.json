@@ -1,0 +1,71 @@
+{
+  "id": "gs008_drain_pool",
+  "file_code": "GS-008 // ENTITY-01",
+  "status": "pink",
+  "monster": "tide",
+  "seed": 88,
+  "note": "Week 2, video 4. Monster: The Tide. Needs you: watch the render, then post.",
+  "title": "Never Look At The Deep End Drain After Dark #shorts",
+  "description": "The night cleaner gave me one rule. I broke it. #horror #creepy #scarystories #pool #shorts",
+  "tags": [
+    "horror shorts",
+    "creepy pool",
+    "scary stories",
+    "glitch horror",
+    "night shift"
+  ],
+  "lines": [
+    {
+      "text": "I got a night job cleaning a public pool.",
+      "pause": 0.8,
+      "scene": "lake"
+    },
+    {
+      "text": "The old cleaner gave me one rule.",
+      "pause": 0.7,
+      "scene": "corridor"
+    },
+    {
+      "text": "Never look at the drain in the deep end.",
+      "pause": 0.9,
+      "scene": "lake"
+    },
+    {
+      "text": "I asked him why. He just said, because it looks back.",
+      "pause": 0.9,
+      "scene": "door"
+    },
+    {
+      "text": "For three weeks, I kept the rule.",
+      "pause": 0.7,
+      "scene": "clock",
+      "scene_text": "01:20"
+    },
+    {
+      "text": "Last night, the water started to move. With no wind. With no one in it.",
+      "pause": 0.9,
+      "scene": "lake"
+    },
+    {
+      "text": "Something under the surface was humming, very low.",
+      "pause": 0.8,
+      "scene": "rain",
+      "scene_text": "HUM"
+    },
+    {
+      "text": "I told myself not to look down.",
+      "pause": 0.8,
+      "scene": "lake"
+    },
+    {
+      "text": "Then the whole pool went completely still. And my reflection did not.",
+      "pause": 1.0,
+      "scene": "lake"
+    },
+    {
+      "text": "It looked up from the drain, and the water began to rise.",
+      "pause": 1.6,
+      "scene": "tide"
+    }
+  ]
+}

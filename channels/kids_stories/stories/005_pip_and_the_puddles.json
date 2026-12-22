@@ -1,0 +1,347 @@
+{
+  "id": "tw005_pip_puddles",
+  "status": "pink",
+  "seed": 55,
+  "lesson": "Sharing makes a rainy day happy. Counting splashes 1-5.",
+  "note": "Week 2. Voices: Kokoro (Apache-2.0), one voice per character. Mark as made for kids on upload.",
+  "title": "Pip Loves Puddles | Duckling Story for Toddlers | Tiny Wiggle Tales",
+  "description": "It rained in Giggle Grove, and Pip the duckling found the biggest puddle ever. Splash! Count the splashes with Pip and friends, and learn that sharing a puddle is more fun. A gentle story for toddlers. Wiggle wiggle, giggle giggle!",
+  "tags": [
+    "tiny wiggle tales",
+    "kids stories",
+    "toddler stories",
+    "bedtime stories for kids",
+    "animal stories for kids",
+    "learning for toddlers",
+    "sharing",
+    "counting",
+    "puddles",
+    "duckling"
+  ],
+  "lines": [
+    {
+      "voice": "narrator",
+      "text": "The rain stopped in Giggle Grove. Puddles were everywhere!",
+      "scene": "pond",
+      "chars": [
+        {
+          "id": "pip",
+          "act": "hop"
+        }
+      ],
+      "pause": 0.8
+    },
+    {
+      "voice": "pip",
+      "text": "Puddles! Quack, quack! My favourite!",
+      "scene": "pond",
+      "chars": [
+        {
+          "id": "pip",
+          "act": "jump"
+        }
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "narrator",
+      "text": "Pip found the biggest puddle in the whole grove.",
+      "scene": "path",
+      "chars": [
+        {
+          "id": "pip",
+          "act": "walk"
+        }
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "pip",
+      "text": "I will jump in! Ready? [1]One, [2]two, [3]three. Splash!",
+      "scene": "path",
+      "chars": [
+        {
+          "id": "pip",
+          "act": "jump"
+        }
+      ],
+      "pause": 1.0
+    },
+    {
+      "voice": "narrator",
+      "text": "Tiny Wiggle wiggled over to see.",
+      "scene": "path",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "walk"
+        },
+        "pip"
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "wiggle",
+      "text": "Hello, Pip! May I splash too?",
+      "scene": "path",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "wiggle"
+        },
+        "pip"
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "pip",
+      "text": "Hmm. It is my puddle. I want it all for me.",
+      "scene": "path",
+      "chars": [
+        "wiggle",
+        {
+          "id": "pip",
+          "act": "shake"
+        }
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "narrator",
+      "text": "Bo came along. Then Luna. Then Fizz. They all wanted to splash.",
+      "scene": "path",
+      "chars": [
+        "wiggle",
+        "pip",
+        {
+          "id": "bo",
+          "act": "walk"
+        },
+        {
+          "id": "luna",
+          "act": "hop"
+        },
+        {
+          "id": "fizz",
+          "act": "zoom",
+          "dir": "left"
+        }
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "pip",
+      "text": "But if I splash alone, nobody can splash with me.",
+      "scene": "path",
+      "chars": [
+        "wiggle",
+        {
+          "id": "pip",
+          "act": "breathe",
+          "mood": "sleepy"
+        },
+        "bo",
+        "luna",
+        "fizz"
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "wiggle",
+      "text": "Sharing a puddle is more fun, Pip!",
+      "scene": "path",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "wiggle"
+        },
+        "pip",
+        "bo",
+        "luna",
+        "fizz"
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "pip",
+      "text": "You are right, Tiny Wiggle! Come and splash with me!",
+      "scene": "path",
+      "chars": [
+        "wiggle",
+        {
+          "id": "pip",
+          "act": "jump"
+        },
+        "bo",
+        "luna",
+        "fizz"
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "narrator",
+      "text": "Everybody jumped together. Let us count the splashes!",
+      "scene": "path",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "jump"
+        },
+        {
+          "id": "pip",
+          "act": "jump"
+        },
+        {
+          "id": "bo",
+          "act": "jump"
+        },
+        {
+          "id": "luna",
+          "act": "jump"
+        },
+        {
+          "id": "fizz",
+          "act": "jump"
+        }
+      ],
+      "pause": 0.8
+    },
+    {
+      "voice": "bo",
+      "text": "[1]One big splash!",
+      "scene": "path",
+      "chars": [
+        "wiggle",
+        "pip",
+        {
+          "id": "bo",
+          "act": "jump"
+        },
+        "luna",
+        "fizz"
+      ],
+      "pause": 0.9
+    },
+    {
+      "voice": "luna",
+      "text": "[2]Two bouncy splashes!",
+      "scene": "path",
+      "chars": [
+        "wiggle",
+        "pip",
+        "bo",
+        {
+          "id": "luna",
+          "act": "jump"
+        },
+        "fizz"
+      ],
+      "pause": 0.9
+    },
+    {
+      "voice": "fizz",
+      "text": "[3]Three speedy splashes!",
+      "scene": "path",
+      "chars": [
+        "wiggle",
+        "pip",
+        "bo",
+        "luna",
+        {
+          "id": "fizz",
+          "act": "jump"
+        }
+      ],
+      "pause": 0.9
+    },
+    {
+      "voice": "wiggle",
+      "text": "[4]Four wiggly splashes!",
+      "scene": "path",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "jump"
+        },
+        "pip",
+        "bo",
+        "luna",
+        "fizz"
+      ],
+      "pause": 0.9
+    },
+    {
+      "voice": "pip",
+      "text": "[5]Five happy splashes! Quack!",
+      "scene": "path",
+      "chars": [
+        "wiggle",
+        {
+          "id": "pip",
+          "act": "jump"
+        },
+        "bo",
+        "luna",
+        "fizz"
+      ],
+      "pause": 1.0
+    },
+    {
+      "silent": true,
+      "wait": 3.4,
+      "text": "Can you splash like Pip?",
+      "scene": "path",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "jump"
+        },
+        {
+          "id": "pip",
+          "act": "jump"
+        },
+        {
+          "id": "bo",
+          "act": "jump"
+        },
+        {
+          "id": "luna",
+          "act": "jump"
+        },
+        {
+          "id": "fizz",
+          "act": "jump"
+        }
+      ],
+      "pause": 0.2
+    },
+    {
+      "voice": "wiggle",
+      "text": "Great splashing! Sharing makes everything better.",
+      "scene": "pond",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "wiggle"
+        },
+        {
+          "id": "pip",
+          "act": "wiggle"
+        },
+        {
+          "id": "bo",
+          "act": "wiggle"
+        },
+        {
+          "id": "luna",
+          "act": "wiggle"
+        },
+        {
+          "id": "fizz",
+          "act": "wiggle"
+        }
+      ],
+      "pause": 1.0
+    }
+  ]
+}

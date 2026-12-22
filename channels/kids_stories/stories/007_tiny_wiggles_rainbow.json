@@ -1,0 +1,335 @@
+{
+  "id": "tw007_rainbow",
+  "status": "pink",
+  "seed": 77,
+  "lesson": "Learning colours: red, orange, yellow, green, blue.",
+  "note": "Week 2. Voices: Kokoro (Apache-2.0), one voice per character. Mark as made for kids on upload.",
+  "title": "Tiny Wiggle's Rainbow | Learn Colours for Toddlers | Tiny Wiggle Tales",
+  "description": "Tiny Wiggle the rainbow caterpillar has a colourful secret, and his friends help find every colour. Learn red, orange, yellow, green and blue with Pip, Bo, Luna and Fizz. A gentle story for toddlers about colours. Wiggle wiggle, giggle giggle!",
+  "tags": [
+    "tiny wiggle tales",
+    "kids stories",
+    "toddler stories",
+    "bedtime stories for kids",
+    "animal stories for kids",
+    "learning for toddlers",
+    "colours",
+    "learn colors",
+    "rainbow",
+    "caterpillar"
+  ],
+  "lines": [
+    {
+      "voice": "narrator",
+      "text": "Tiny Wiggle looked in the pond. He saw a rainbow in the water.",
+      "scene": "pond",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "walk"
+        }
+      ],
+      "pause": 0.8
+    },
+    {
+      "voice": "wiggle",
+      "text": "Oh! Is that me? What colours do I have?",
+      "scene": "pond",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "wiggle"
+        }
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "narrator",
+      "text": "His friends came to help. Let us find all the colours!",
+      "scene": "pond",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "wiggle"
+        },
+        {
+          "id": "pip",
+          "act": "hopin"
+        },
+        {
+          "id": "bo",
+          "act": "walk"
+        },
+        {
+          "id": "luna",
+          "act": "hop"
+        },
+        {
+          "id": "fizz",
+          "act": "zoom",
+          "dir": "right"
+        }
+      ],
+      "pause": 0.9
+    },
+    {
+      "voice": "pip",
+      "text": "I see yellow! Yellow like my feathers. Quack!",
+      "scene": "pond",
+      "chars": [
+        "wiggle",
+        {
+          "id": "pip",
+          "act": "jump"
+        },
+        "bo",
+        "luna",
+        "fizz"
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "bo",
+      "text": "I see red! Red like my scarf.",
+      "scene": "pond",
+      "chars": [
+        "wiggle",
+        "pip",
+        {
+          "id": "bo",
+          "act": "jump"
+        },
+        "luna",
+        "fizz"
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "luna",
+      "text": "I see green! Green like the grass.",
+      "scene": "pond",
+      "chars": [
+        "wiggle",
+        "pip",
+        "bo",
+        {
+          "id": "luna",
+          "act": "jump"
+        },
+        "fizz"
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "fizz",
+      "text": "I see orange! Orange like my fur. Zoom!",
+      "scene": "pond",
+      "chars": [
+        "wiggle",
+        "pip",
+        "bo",
+        "luna",
+        {
+          "id": "fizz",
+          "act": "jump"
+        }
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "wiggle",
+      "text": "I see blue! Blue like the sky and the water.",
+      "scene": "pond",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "jump"
+        },
+        "pip",
+        "bo",
+        "luna",
+        "fizz"
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "narrator",
+      "text": "Red. Orange. Yellow. Green. Blue. Five happy colours!",
+      "scene": "pond",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "wiggle"
+        },
+        {
+          "id": "pip",
+          "act": "wiggle"
+        },
+        {
+          "id": "bo",
+          "act": "wiggle"
+        },
+        {
+          "id": "luna",
+          "act": "wiggle"
+        },
+        {
+          "id": "fizz",
+          "act": "wiggle"
+        }
+      ],
+      "pause": 1.0
+    },
+    {
+      "voice": "narrator",
+      "text": "Let us say them together, from the top.",
+      "scene": "pond",
+      "chars": [
+        "wiggle",
+        "pip",
+        "bo",
+        "luna",
+        "fizz"
+      ],
+      "pause": 0.5
+    },
+    {
+      "voice": "wiggle",
+      "text": "Red!",
+      "scene": "pond",
+      "chars": [
+        "wiggle",
+        "pip",
+        {
+          "id": "bo",
+          "act": "wave"
+        },
+        "luna",
+        "fizz"
+      ],
+      "pause": 0.5
+    },
+    {
+      "voice": "wiggle",
+      "text": "Orange!",
+      "scene": "pond",
+      "chars": [
+        "wiggle",
+        "pip",
+        "bo",
+        "luna",
+        {
+          "id": "fizz",
+          "act": "wave"
+        }
+      ],
+      "pause": 0.5
+    },
+    {
+      "voice": "wiggle",
+      "text": "Yellow!",
+      "scene": "pond",
+      "chars": [
+        "wiggle",
+        {
+          "id": "pip",
+          "act": "wave"
+        },
+        "bo",
+        "luna",
+        "fizz"
+      ],
+      "pause": 0.5
+    },
+    {
+      "voice": "wiggle",
+      "text": "Green!",
+      "scene": "pond",
+      "chars": [
+        "wiggle",
+        "pip",
+        "bo",
+        {
+          "id": "luna",
+          "act": "wave"
+        },
+        "fizz"
+      ],
+      "pause": 0.5
+    },
+    {
+      "voice": "wiggle",
+      "text": "Blue!",
+      "scene": "pond",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "wave"
+        },
+        "pip",
+        "bo",
+        "luna",
+        "fizz"
+      ],
+      "pause": 0.8
+    },
+    {
+      "silent": true,
+      "wait": 3.6,
+      "text": "Can you point to red?",
+      "scene": "pond",
+      "chars": [
+        "wiggle",
+        "pip",
+        "bo",
+        "luna",
+        "fizz"
+      ],
+      "pause": 0.2
+    },
+    {
+      "voice": "wiggle",
+      "text": "Great pointing! Bo's scarf is red.",
+      "scene": "pond",
+      "chars": [
+        "wiggle",
+        "pip",
+        {
+          "id": "bo",
+          "act": "jump"
+        },
+        "luna",
+        "fizz"
+      ],
+      "pause": 0.9
+    },
+    {
+      "voice": "narrator",
+      "text": "Tiny Wiggle wiggled with joy. Every colour made him smile.",
+      "scene": "pond",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "wiggle"
+        },
+        {
+          "id": "pip",
+          "act": "wiggle"
+        },
+        {
+          "id": "bo",
+          "act": "wiggle"
+        },
+        {
+          "id": "luna",
+          "act": "wiggle"
+        },
+        {
+          "id": "fizz",
+          "act": "wiggle"
+        }
+      ],
+      "pause": 1.0
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "gs005_baby_monitor",
+  "file_code": "GS-005 // ENTITY-03",
+  "status": "pink",
+  "monster": "static_tv",
+  "seed": 55,
+  "note": "Week 2, video 1. Monster: Static. Needs you: watch the render, then post.",
+  "title": "My Secondhand Baby Monitor Keeps Whispering #shorts",
+  "description": "I don't have a baby. So who is it talking to? #horror #creepy #scarystories #babymonitor #shorts",
+  "tags": [
+    "horror shorts",
+    "creepy baby monitor",
+    "scary stories",
+    "glitch horror",
+    "static"
+  ],
+  "lines": [
+    {
+      "text": "I bought a baby monitor at a yard sale.",
+      "pause": 0.8,
+      "scene": "bedroom"
+    },
+    {
+      "text": "I don't have a baby. I just liked the little green light.",
+      "pause": 0.8,
+      "scene": "console"
+    },
+    {
+      "text": "Last night, it filled with static.",
+      "pause": 0.7,
+      "scene": "static"
+    },
+    {
+      "text": "Then a voice whispered, shh, she's finally asleep.",
+      "pause": 0.9,
+      "scene": "static"
+    },
+    {
+      "text": "I live alone.",
+      "pause": 0.8,
+      "scene": "door"
+    },
+    {
+      "text": "I unplugged it. The green light stayed on.",
+      "pause": 0.8,
+      "scene": "console"
+    },
+    {
+      "text": "The static got louder. It sounded like breathing.",
+      "pause": 0.8,
+      "scene": "static"
+    },
+    {
+      "text": "The voice said, thank you for keeping her warm.",
+      "pause": 0.9,
+      "scene": "popup",
+      "scene_text": "SHE IS AWAKE"
+    },
+    {
+      "text": "I looked at my bed. The blanket was moving.",
+      "pause": 0.9,
+      "scene": "bedroom"
+    },
+    {
+      "text": "On the little screen, I saw my own room. And something small, watching me from under the covers.",
+      "pause": 1.6,
+      "scene": "static_tv"
+    }
+  ]
+}

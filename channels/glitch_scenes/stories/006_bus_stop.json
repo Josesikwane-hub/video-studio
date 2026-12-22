@@ -1,0 +1,70 @@
+{
+  "id": "gs006_bus_stop",
+  "file_code": "GS-006 // ENTITY-02",
+  "status": "pink",
+  "monster": "longman",
+  "seed": 66,
+  "note": "Week 2, video 2. Monster: The Long Man. Needs you: watch the render, then post.",
+  "title": "The Tall Man At The Bus Stop Is Getting Closer #shorts",
+  "description": "Every morning he is one step nearer. Nobody else can see him. #horror #creepy #scarystories #shorts",
+  "tags": [
+    "horror shorts",
+    "creepy bus stop",
+    "scary stories",
+    "glitch horror",
+    "tall man"
+  ],
+  "lines": [
+    {
+      "text": "There is a tall man at the end of my street.",
+      "pause": 0.8,
+      "scene": "window"
+    },
+    {
+      "text": "He stands very still. Every morning, when my bus comes.",
+      "pause": 0.8,
+      "scene": "rain"
+    },
+    {
+      "text": "My friends say they only see a lamp post.",
+      "pause": 0.8,
+      "scene": "window"
+    },
+    {
+      "text": "But the lamp post never had arms.",
+      "pause": 0.8,
+      "scene": "corridor"
+    },
+    {
+      "text": "On Monday, he was by the mailbox.",
+      "pause": 0.7,
+      "scene": "window"
+    },
+    {
+      "text": "On Tuesday, he was at our gate.",
+      "pause": 0.7,
+      "scene": "door"
+    },
+    {
+      "text": "Today, my mom told me to stay home.",
+      "pause": 0.8,
+      "scene": "bedroom"
+    },
+    {
+      "text": "She said, there is nobody out there. But she would not look out the window.",
+      "pause": 0.9,
+      "scene": "window"
+    },
+    {
+      "text": "I peeked through the curtain anyway.",
+      "pause": 0.8,
+      "scene": "bedroom",
+      "scene_text": "door"
+    },
+    {
+      "text": "He was standing right at the glass, bent over, smiling. And his smile was far too long.",
+      "pause": 1.6,
+      "scene": "longman"
+    }
+  ]
+}

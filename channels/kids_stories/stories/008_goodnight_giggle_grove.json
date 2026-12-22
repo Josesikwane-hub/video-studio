@@ -1,0 +1,382 @@
+{
+  "id": "tw008_goodnight_grove",
+  "status": "pink",
+  "seed": 88,
+  "lesson": "A calm goodnight routine: say goodnight to each friend, breathe, sleep.",
+  "note": "Week 2. Voices: Kokoro (Apache-2.0), one voice per character. Mark as made for kids on upload.",
+  "title": "Goodnight, Giggle Grove | Bedtime Story for Toddlers | Tiny Wiggle Tales",
+  "description": "The stars come out in Giggle Grove, and Tiny Wiggle says goodnight to every friend, one by one. A slow, calm bedtime story for toddlers with a gentle goodnight routine. Sweet dreams. Wiggle wiggle, giggle giggle!",
+  "tags": [
+    "tiny wiggle tales",
+    "kids stories",
+    "toddler stories",
+    "bedtime stories for kids",
+    "animal stories for kids",
+    "learning for toddlers",
+    "bedtime story",
+    "lullaby",
+    "goodnight",
+    "sleep"
+  ],
+  "music": "calm",
+  "night": true,
+  "lines": [
+    {
+      "voice": "narrator",
+      "text": "The moon rose over Giggle Grove. It was time for bed.",
+      "scene": "star_hill",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "breathe",
+          "mood": "sleepy"
+        }
+      ],
+      "pause": 1.2
+    },
+    {
+      "voice": "wiggle",
+      "text": "Goodnight, sun. Thank you for a lovely day.",
+      "scene": "star_hill",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "breathe",
+          "mood": "sleepy"
+        }
+      ],
+      "pause": 1.3
+    },
+    {
+      "voice": "narrator",
+      "text": "Tiny Wiggle tiptoed to see his friends.",
+      "scene": "star_hill",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "tiptoe"
+        },
+        {
+          "id": "pip",
+          "act": "breathe",
+          "mood": "sleepy"
+        }
+      ],
+      "pause": 1.2
+    },
+    {
+      "voice": "wiggle",
+      "text": "Goodnight, Pip.",
+      "scene": "star_hill",
+      "chars": [
+        "wiggle",
+        {
+          "id": "pip",
+          "act": "breathe",
+          "mood": "sleepy"
+        }
+      ],
+      "pause": 1.2
+    },
+    {
+      "voice": "pip",
+      "text": "Goodnight, Tiny Wiggle. Quack, very quietly.",
+      "scene": "star_hill",
+      "chars": [
+        "wiggle",
+        {
+          "id": "pip",
+          "act": "yawn"
+        }
+      ],
+      "pause": 1.5
+    },
+    {
+      "voice": "wiggle",
+      "text": "Goodnight, Bo.",
+      "scene": "star_hill",
+      "chars": [
+        "wiggle",
+        "pip",
+        {
+          "id": "bo",
+          "act": "breathe",
+          "mood": "sleepy"
+        }
+      ],
+      "pause": 1.2
+    },
+    {
+      "voice": "bo",
+      "text": "Goodnight, Tiny Wiggle. I have my cosy scarf.",
+      "scene": "star_hill",
+      "chars": [
+        "wiggle",
+        "pip",
+        {
+          "id": "bo",
+          "act": "yawn"
+        }
+      ],
+      "pause": 1.5
+    },
+    {
+      "voice": "wiggle",
+      "text": "Goodnight, Luna.",
+      "scene": "star_hill",
+      "chars": [
+        "wiggle",
+        "pip",
+        "bo",
+        {
+          "id": "luna",
+          "act": "breathe",
+          "mood": "sleepy"
+        }
+      ],
+      "pause": 1.2
+    },
+    {
+      "voice": "luna",
+      "text": "Goodnight, Tiny Wiggle. I can see the stars.",
+      "scene": "star_hill",
+      "chars": [
+        "wiggle",
+        "pip",
+        "bo",
+        {
+          "id": "luna",
+          "act": "yawn"
+        }
+      ],
+      "pause": 1.5
+    },
+    {
+      "voice": "wiggle",
+      "text": "Goodnight, Fizz.",
+      "scene": "star_hill",
+      "chars": [
+        "wiggle",
+        "pip",
+        "bo",
+        "luna",
+        {
+          "id": "fizz",
+          "act": "breathe",
+          "mood": "sleepy"
+        }
+      ],
+      "pause": 1.2
+    },
+    {
+      "voice": "fizz",
+      "text": "Goodnight, Tiny Wiggle. I am not zooming. I am just resting.",
+      "scene": "star_hill",
+      "chars": [
+        "wiggle",
+        "pip",
+        "bo",
+        "luna",
+        {
+          "id": "fizz",
+          "act": "yawn"
+        }
+      ],
+      "pause": 1.5
+    },
+    {
+      "voice": "narrator",
+      "text": "Everyone snuggled down in the soft grass.",
+      "scene": "star_hill",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "breathe",
+          "mood": "sleepy"
+        },
+        {
+          "id": "pip",
+          "act": "breathe",
+          "mood": "sleepy"
+        },
+        {
+          "id": "bo",
+          "act": "breathe",
+          "mood": "sleepy"
+        },
+        {
+          "id": "luna",
+          "act": "breathe",
+          "mood": "sleepy"
+        },
+        {
+          "id": "fizz",
+          "act": "breathe",
+          "mood": "sleepy"
+        }
+      ],
+      "pause": 1.4
+    },
+    {
+      "voice": "wiggle",
+      "text": "Let us take a slow breath together. In, and out. In, and out.",
+      "scene": "star_hill",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "breathe",
+          "mood": "sleepy"
+        },
+        {
+          "id": "pip",
+          "act": "breathe",
+          "mood": "sleepy"
+        },
+        {
+          "id": "bo",
+          "act": "breathe",
+          "mood": "sleepy"
+        },
+        {
+          "id": "luna",
+          "act": "breathe",
+          "mood": "sleepy"
+        },
+        {
+          "id": "fizz",
+          "act": "breathe",
+          "mood": "sleepy"
+        }
+      ],
+      "pause": 1.8
+    },
+    {
+      "voice": "narrator",
+      "text": "The little stars twinkled. One. Two. Three. Soft and slow.",
+      "scene": "star_hill",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "breathe",
+          "mood": "sleepy"
+        },
+        {
+          "id": "pip",
+          "act": "breathe",
+          "mood": "sleepy"
+        },
+        {
+          "id": "bo",
+          "act": "breathe",
+          "mood": "sleepy"
+        },
+        {
+          "id": "luna",
+          "act": "breathe",
+          "mood": "sleepy"
+        },
+        {
+          "id": "fizz",
+          "act": "breathe",
+          "mood": "sleepy"
+        }
+      ],
+      "pause": 1.5
+    },
+    {
+      "voice": "narrator",
+      "text": "Pip's eyes closed. Bo's eyes closed. Luna's eyes closed. Fizz's eyes closed.",
+      "scene": "star_hill",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "breathe",
+          "mood": "sleepy"
+        },
+        {
+          "id": "pip",
+          "act": "sleep"
+        },
+        {
+          "id": "bo",
+          "act": "sleep"
+        },
+        {
+          "id": "luna",
+          "act": "sleep"
+        },
+        {
+          "id": "fizz",
+          "act": "sleep"
+        }
+      ],
+      "pause": 1.6
+    },
+    {
+      "voice": "narrator",
+      "text": "And Tiny Wiggle closed his eyes too.",
+      "scene": "star_hill",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "sleep",
+          "mood": "sleepy"
+        },
+        {
+          "id": "pip",
+          "act": "sleep",
+          "mood": "sleepy"
+        },
+        {
+          "id": "bo",
+          "act": "sleep",
+          "mood": "sleepy"
+        },
+        {
+          "id": "luna",
+          "act": "sleep",
+          "mood": "sleepy"
+        },
+        {
+          "id": "fizz",
+          "act": "sleep",
+          "mood": "sleepy"
+        }
+      ],
+      "pause": 1.6
+    },
+    {
+      "voice": "wiggle",
+      "text": "Goodnight, Giggle Grove. Sweet dreams.",
+      "scene": "star_hill",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "sleep",
+          "mood": "sleepy"
+        },
+        {
+          "id": "pip",
+          "act": "sleep",
+          "mood": "sleepy"
+        },
+        {
+          "id": "bo",
+          "act": "sleep",
+          "mood": "sleepy"
+        },
+        {
+          "id": "luna",
+          "act": "sleep",
+          "mood": "sleepy"
+        },
+        {
+          "id": "fizz",
+          "act": "sleep",
+          "mood": "sleepy"
+        }
+      ],
+      "pause": 1.8
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "id": "tw006_carrot_picnic",
+  "status": "pink",
+  "seed": 66,
+  "lesson": "Kindness: giving a friend a turn. Counting to 5.",
+  "note": "Week 2. Voices: Kokoro (Apache-2.0), one voice per character. Mark as made for kids on upload.",
+  "title": "Luna's Carrot Picnic | Bunny Story for Toddlers | Tiny Wiggle Tales",
+  "description": "Luna the bunny packs five carrots for a picnic in the meadow, and her friends arrive hungry. Count the carrots with us and see how kind friends make sure everybody gets a turn. A gentle story for toddlers about kindness. Wiggle wiggle, giggle giggle!",
+  "tags": [
+    "tiny wiggle tales",
+    "kids stories",
+    "toddler stories",
+    "bedtime stories for kids",
+    "animal stories for kids",
+    "learning for toddlers",
+    "kindness",
+    "counting",
+    "manners",
+    "bunny"
+  ],
+  "lines": [
+    {
+      "voice": "narrator",
+      "text": "It was a sunny day in the meadow. Luna the bunny had a picnic.",
+      "scene": "meadow",
+      "chars": [
+        {
+          "id": "luna",
+          "act": "hop"
+        }
+      ],
+      "pause": 0.8
+    },
+    {
+      "voice": "luna",
+      "text": "I picked five carrots. Crunchy, orange carrots!",
+      "scene": "meadow",
+      "chars": [
+        {
+          "id": "luna",
+          "act": "jump"
+        }
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "narrator",
+      "text": "She counted them one by one.",
+      "scene": "meadow",
+      "chars": [
+        {
+          "id": "luna",
+          "act": "breathe"
+        }
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "luna",
+      "text": "[1]One. [2]Two. [3]Three. [4]Four. [5]Five!",
+      "scene": "meadow",
+      "chars": [
+        {
+          "id": "luna",
+          "act": "hop"
+        }
+      ],
+      "pause": 1.2
+    },
+    {
+      "voice": "narrator",
+      "text": "Tiny Wiggle wiggled over. His tummy gave a little rumble.",
+      "scene": "meadow",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "walk"
+        },
+        "luna"
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "wiggle",
+      "text": "Hello, Luna! Those carrots look yummy!",
+      "scene": "meadow",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "wiggle"
+        },
+        "luna"
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "luna",
+      "text": "Would you like one? Here you go, Tiny Wiggle!",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        {
+          "id": "luna",
+          "act": "hop"
+        }
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "wiggle",
+      "text": "Thank you, Luna! Crunch, crunch, crunch!",
+      "scene": "meadow",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "jump"
+        },
+        "luna"
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "narrator",
+      "text": "Then Pip waddled over. Then Bo came along.",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "luna",
+        {
+          "id": "pip",
+          "act": "hop"
+        },
+        {
+          "id": "bo",
+          "act": "walk"
+        }
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "pip",
+      "text": "Luna, may I have a carrot please?",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "luna",
+        {
+          "id": "pip",
+          "act": "wave"
+        },
+        "bo"
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "luna",
+      "text": "Of course, Pip! Here you go. Now we have three carrots left.",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        {
+          "id": "luna",
+          "act": "hop"
+        },
+        "pip",
+        "bo"
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "bo",
+      "text": "May I have one, please? I am very hungry.",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "luna",
+        "pip",
+        {
+          "id": "bo",
+          "act": "wave"
+        }
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "luna",
+      "text": "Yes, Bo! Now there are only two left.",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        {
+          "id": "luna",
+          "act": "hop"
+        },
+        "pip",
+        "bo"
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "narrator",
+      "text": "Fizz zoomed in, so fast that the grass swooshed. Zoom!",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "luna",
+        "pip",
+        "bo",
+        {
+          "id": "fizz",
+          "act": "zoom",
+          "dir": "left"
+        }
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "fizz",
+      "text": "Whoa! Is there a carrot for me?",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "luna",
+        "pip",
+        "bo",
+        {
+          "id": "fizz",
+          "act": "jump"
+        }
+      ],
+      "pause": 0.7
+    },
+    {
+      "voice": "luna",
+      "text": "Yes! I have one for you, Fizz. And one for me.",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        {
+          "id": "luna",
+          "act": "jump"
+        },
+        "pip",
+        "bo",
+        "fizz"
+      ],
+      "pause": 0.7
+    },
+    {
+      "silent": true,
+      "wait": 3.2,
+      "text": "Can you say thank you?",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "pip",
+        "bo",
+        "luna",
+        "fizz"
+      ],
+      "pause": 0.2
+    },
+    {
+      "voice": "pip",
+      "text": "Thank you, Luna!",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "luna",
+        {
+          "id": "pip",
+          "act": "wave"
+        },
+        "bo",
+        "fizz"
+      ],
+      "pause": 0.2
+    },
+    {
+      "voice": "bo",
+      "text": "Thank you, Luna!",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "luna",
+        "pip",
+        {
+          "id": "bo",
+          "act": "wave"
+        },
+        "fizz"
+      ],
+      "pause": 0.2
+    },
+    {
+      "voice": "fizz",
+      "text": "Thank you, Luna!",
+      "scene": "meadow",
+      "chars": [
+        "wiggle",
+        "luna",
+        "pip",
+        "bo",
+        {
+          "id": "fizz",
+          "act": "wave"
+        }
+      ],
+      "pause": 0.2
+    },
+    {
+      "voice": "wiggle",
+      "text": "Luna shared, and now everybody has a crunchy carrot. Sharing is kind.",
+      "scene": "meadow",
+      "chars": [
+        {
+          "id": "wiggle",
+          "act": "hop"
+        },
+        {
+          "id": "pip",
+          "act": "hop"
+        },
+        {
+          "id": "bo",
+          "act": "hop"
+        },
+        {
+          "id": "luna",
+          "act": "hop"
+        },
+        {
+          "id": "fizz",
+          "act": "hop"
+        }
+      ],
+      "pause": 1.0
+    }
+  ]
+}
